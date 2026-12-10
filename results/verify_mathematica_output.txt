@@ -1,0 +1,90 @@
+
+====================================================================================================================
+A. Energy_Examples_Sec11_3_3.nb (Ex_1_2.nb), Example 1: annulus, f = 2/zbar, lambda = 0
+====================================================================================================================
+  [PASS] n1Ex1, n2Ex1 = the pair of Eq. (10) with f = 2/zbar (Python: core.partner_pair)              max diff 8.2e-16  (tol 1e-14)
+  [PASS] printed check "s = 0, b = 1/Sqrt[r^2-1]"                                                     max diff 4.4e-12  (tol 1e-09)
+  [PASS] GEx1 = conj(w - w_ref) with w_ref = s0Ex1 + i b0Ex1  (Python: energy.stress, lambda = 0)     max diff 1.1e-16  (tol 1e-14)
+  [PASS] s0Ex1, b0Ex1 = AnnulusExample.s0, .b0                                                        max diff 0.0e+00  (tol 1e-14)
+  [PASS] printed check Im(n1*dzG) = 0                                                                 max diff 5.6e-13  (tol 1e-09)
+  [PASS] printed check Re(n1*dzG) > 0                                                                 (min = 1.001)
+  [PASS] printed check Im(n2*dzG) = 1                                                                 max diff 1.0e-12  (tol 1e-09)
+  [PASS] etaEx1, D[etaEx1] = AnnulusExample.eta, .etap                                                max diff 2.9e-09  (tol 1e-08)
+  [PASS] betaEx1, betaPEx1 = AnnulusExample.beta, .betap; betaPEx1 = d(betaEx1)/dr                    max diff 1.8e-10  (tol 1e-08)
+  [PASS] E1Ex1, E2Ex1 on epsList1 (37 points) = AnnulusExample.energy (the curves of Fig. 6(b))       max diff 5.9e-13  (tol 1e-11)
+  [PASS] printed check "E[n1] = E[n2] = Pi"                                                           max diff 0.0e+00  (tol 1e-12)
+
+====================================================================================================================
+B. Energy_Examples_Sec11_3_3.nb (Ex_1_2.nb), Example 2: square, f = e^zbar, lambda = 0
+====================================================================================================================
+  [PASS] n1Ex2, n2Ex2 = the pair of Eq. (10) with f = e^zbar                                          max diff 6.5e-16  (tol 1e-14)
+  [PASS] n1Ex2, n2Ex2 = SquareExample.n(1), n(2) at the quadrature nodes                              max diff 0.0e+00  (tol 1e-14)
+  [PASS] s1Ex2, b1Ex2 (derivatives of n1Ex2) = Eq. (16) = SquareExample.S, .B                         max diff 3.7e-10  (tol 1e-09)
+  [PASS] GEx2 = energy.G_square_lambda0 (written there as -4i e^{-x} conj(n1) + (3+2i) e^{-zbar})     max diff 1.8e-15  (tol 1e-14)
+  [PASS] printed checks Im(n1*dzG) = 0 and Im(n2*dzG) = e^x                                           max diff 1.4e-10  (tol 1e-09)
+  [PASS] printed check Re(n1*dzG) > 0                                                                 
+  [PASS] s0Ex2, b0Ex2 = SquareExample.reference_lambda0                                               max diff 3.7e-10  (tol 1e-09)
+  [PASS] theta1Ex2, theta2Ex2 are the angles of n1Ex2, n2Ex2                                          max diff 6.1e-16  (tol 1e-14)
+  [PASS] E1Ex2, E2Ex2 on epsList2 (29 points) = SquareExample.energy                                  max diff 1.4e-11  (tol 1e-08)
+  [PASS] E0Ex2 = E1Ex2[0] = E2Ex2[0] (scipy adaptive integration, like NIntegrate)                    max diff 9.8e-12  (tol 1e-08)
+  [NOTE] Ex_1_2.nb computes E0Ex2 correctly (0.821281), but the plot title is the hard-coded string "Energy Profile (E0 ~ 0.825)" -- the same slip as in the energy document.  Fix: write 0.821, or use PlotLabel -> Row[{"Energy Profile (E0 = ", NumberForm[E0Ex2, 4], ")"}].
+
+====================================================================================================================
+C. Energy_Examples_Sec11_4.nb (EX3_4.nb), Example 1: annulus, lambda = +1 (Ks = 1, Kb = 0, s0 = 0)
+====================================================================================================================
+  [PASS] n1x1 + i n1y1, n2x1 + i n2y1 = examples.annulus_pair (same pair as in Ex_1_2.nb)             max diff 7.3e-16  (tol 1e-14)
+  [PASS] printed checks s1 = s2 = 0, b1 = b2 = 1/Sqrt[r^2-1]; so G = 2 s = 0                          max diff 5.9e-12  (tol 1e-09)
+  [PASS] E1Deg, E2Deg on epsList1 (37 points) = AnnulusExample.energy(eps, k, Ks=1, Kb=0, s0=0)       max diff 1.9e-13  (tol 1e-11)
+  [PASS] printed check "E[n1] = E[n2] = 0"                                                            max diff 2.6e-31  (tol 1e-13)
+
+====================================================================================================================
+D. Energy_Examples_Sec11_4.nb (EX3_4.nb), Example 2: square, lambda = 1/2 (Ks = 3, Kb = 1), G = h(zbar)
+====================================================================================================================
+  [PASS] n1x2 + i n1y2, n2x2 + i n2y2 = n1Ex2, n2Ex2 of Ex_1_2.nb (= Eq. (16))                        max diff 2.4e-16  (tol 1e-14)
+  [PASS] printed check dz[hAnti] = 0                                                                  max diff 4.5e-14  (tol 1e-10)
+  [PASS] s0NonZero, b0NonZero = the paper's w_ref = w - (conj h - lam h)/(1 - lam^2)                  max diff 3.7e-10  (tol 1e-09)
+  [PASS] s0Zero, b0Zero = w_ref for h = 0                                                             max diff 3.7e-10  (tol 1e-09)
+  [PASS] evalEnergyEx2 on epsList2 (26 points, both h, both partners) = SquareExample.energy (Fig. 6(c)) max diff 3.3e-11  (tol 1e-08)
+  [PASS] E0NonZero (scipy adaptive) = sinh(1)(2/3 - sin(2)/6), the "exact" value printed in the notebook max diff 2.1e-11  (tol 1e-08)
+  [PASS] E for h = 0 is 0 (scipy adaptive)                                                            max diff 1.2e-21  (tol 1e-12)
+
+====================================================================================================================
+E. AnalyzeTwinDirectors.wl (partner construction from f)
+====================================================================================================================
+  [PASS] [f = zbar/2] the pair {n1, n2} of the script equals the pair of Eq. (10)                     max diff 7.6e-16  (tol 1e-14)
+  [PASS] [f = zbar/2] ... with the labels exchanged: script n1 = paper n2, script n2 = paper n1       max diff 7.6e-16  (tol 1e-14)
+  [PASS] [f = e^zbar] the pair {n1, n2} of the script equals the pair of Eq. (10)                     max diff 7.0e-16  (tol 1e-14)
+  [PASS] [f = e^zbar] ... with the labels exchanged: script n1 = paper n2, script n2 = paper n1       max diff 7.0e-16  (tol 1e-14)
+  [PASS] [f = cos(zbar)/2] the pair {n1, n2} of the script equals the pair of Eq. (10)                max diff 6.7e-16  (tol 1e-14)
+  [PASS] [f = cos(zbar)/2] ... with the labels exchanged: script n1 = paper n2, script n2 = paper n1  max diff 6.7e-16  (tol 1e-14)
+  [PASS] [f = 2/zbar] the pair {n1, n2} of the script equals the pair of Eq. (10)                     max diff 8.6e-16  (tol 1e-14)
+  [PASS] [f = 2/zbar] ... with the labels exchanged: script n1 = paper n2, script n2 = paper n1       max diff 8.6e-16  (tol 1e-14)
+  [NOTE] AnalyzeTwinDirectors.wl calls "n1" the director that the paper calls n2 (in the script n2 - n1 = f, in the paper n1 - n2 = f, Eq. (10)).  The pair is the same, so nothing is wrong mathematically, but to match the paper swap the two definitions (n1x = +u/2 - ..., n1y = +v/2 + ...; n2x = -u/2 - ..., n2y = -v/2 + ...) and print n1 - n2.
+
+====================================================================================================================
+F. Automatic_Branch_Recovery.wl (recovery of n from w, Eq. (6))
+====================================================================================================================
+  [PASS] [cubic] nRecovered = n0, and = core.recovery n_e + sigma n_o                                 max diff 6.8e-09  (tol 1e-06)
+  [PASS] [trig] nRecovered = n0, and = core.recovery n_e + sigma n_o                                  max diff 2.2e-09  (tol 1e-06)
+  [PASS] [gauss] nRecovered = n0, and = core.recovery n_e + sigma n_o                                 max diff 2.9e-09  (tol 1e-06)
+  [NOTE] Automatic_Branch_Recovery.wl is a template: theta[x_,y_]:=() must be filled in by hand, and the line R=() ("radius parameter") is unused and can be confused with R = |Lap theta|.  For the repository it is clearer to save one ready-to-run copy per Table I texture (or a list of the four thetas).
+
+====================================================================================================================
+G. Spurious_Branch_Test.wl (the second pointwise root, Fig. 4 and Eq. (18))
+====================================================================================================================
+  [PASS] [theta1 = x + y^2/2] n2Cand = n_alg of the paper (examples.no_partner)                       max diff 1.6e-10  (tol 1e-07)
+  [PASS] [theta1 = x + y^2/2] errorExpr = residual of Eq. (18)                                        max diff 3.8e-07  (tol 1e-05)
+  [PASS] [theta = e^{(x+y)/2}, second example of the document] the +iR root differs from n1 and is not a director (min |w2 - w1| = 0.393)
+  [PASS] [theta = -(x + y^2/2), Lap theta < 0] the script's "+iR" root is n1 ITSELF, so errorExpr = 0 (|n2Cand - n1| = 2.0e-10)
+  [NOTE] Spurious_Branch_Test.wl always takes the "+I*R" root as the candidate.  The physical root is sigma = -sgn(Lap theta), so this is right only when Lap theta1 > 0 (true for both examples in the document: Lap = 1 and Lap = e^{(x+y)/2}/2). For a texture with Lap theta1 < 0 the script would return n1 itself and report zero error.  Fix: n2Cand = (-w1AbsSq - branchSign*I*Rexpr)/w1DzbarBar with branchSign = -Sign[Laplacian of theta1].
+
+====================================================================================================================
+H. Expand_Eq22_Compatibility.wl (A(w), B(w) and A^2 = B^2)
+====================================================================================================================
+  [PASS] [theta = x^3] p = |2 w_zbar|^2 and the script's R = paper's R = |Lap theta| = 6x             max diff 2.9e-09  (tol 1e-05)
+  [PASS] [theta = x^3] script A, B (from nEven, nOdd) = paper Eqs. (8)-(9)                            max diff 9.4e-10  (tol 1e-05)
+  [PASS] [theta = x^3] residual of Eq. (22) of the document, A^2 - B^2 = 0                            max diff 1.8e-07  (tol 1e-04)
+  [NOTE] Expand_Eq22_Compatibility.wl: definitions agree with the paper.  thetaTest[x_,y_]:=() is a placeholder; the comment says the test was theta = x^3, which is reproduced here.
+
+====================================================================================================================
+SUMMARY: 50 comparisons, 50 agree, 0 disagree;  5 notes on the Mathematica code (see [NOTE] lines)

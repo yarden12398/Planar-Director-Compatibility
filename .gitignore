@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# plot folders written by the Mathematica notebooks next to themselves
+mathematica/Section11_*_Plots/
+
+# operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini

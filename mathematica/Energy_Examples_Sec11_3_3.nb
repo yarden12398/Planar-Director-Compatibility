@@ -1,0 +1,1640 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     55904,       1630]
+NotebookOptionsPosition[     55540,       1616]
+NotebookOutlinePosition[     55943,       1632]
+CellTagsIndexPosition[     55900,       1629]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], 
+  "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "\:05d0\:05d5\:05e4\:05e8\:05d8\:05d5\:05e8", " ", 
+     "\:05d5\:05d9\:05e8\:05d8\:05d9\:05e0\:05d2\:05e8", " ", "d_z"}], "=", 
+    RowBox[{
+     RowBox[{"1", "/", "2"}], " ", 
+     RowBox[{"(", 
+      RowBox[{"d_x", "-", 
+       RowBox[{"i", " ", "d_y"}]}], ")"}]}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dz", "[", "f_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{"f", ",", "x"}], "]"}], "-", 
+      RowBox[{"I", "*", 
+       RowBox[{"D", "[", 
+        RowBox[{"f", ",", "y"}], "]"}]}]}], ")"}], "/", "2"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"twoDz", "[", "f_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"D", "[", 
+     RowBox[{"f", ",", "x"}], "]"}], "-", 
+    RowBox[{"I", "*", 
+     RowBox[{"D", "[", 
+      RowBox[{"f", ",", "y"}], "]"}]}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"conj", "[", "expr_", "]"}], ":=", 
+    RowBox[{"ComplexExpand", "[", 
+     RowBox[{
+      RowBox[{"Conjugate", "[", "expr", "]"}], ",", 
+      RowBox[{"TargetFunctions", "->", 
+       RowBox[{"{", 
+        RowBox[{"Re", ",", "Im"}], "}"}]}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"baseDir", "=", 
+   RowBox[{"Quiet", "@", 
+    RowBox[{"Check", "[", 
+     RowBox[{
+      RowBox[{"NotebookDirectory", "[", "]"}], ",", 
+      RowBox[{"Directory", "[", "]"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"outDir", "=", 
+   RowBox[{"FileNameJoin", "[", 
+    RowBox[{"{", 
+     RowBox[{"baseDir", ",", "\"\<Section11_3_3_Plots\>\""}], "}"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"If", "[", 
+    RowBox[{
+     RowBox[{"!", 
+      RowBox[{"DirectoryQ", "[", "outDir", "]"}]}], ",", 
+     RowBox[{"CreateDirectory", "[", "outDir", "]"}]}], "]"}], ";"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+     "==="}], "="}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"EXAMPLE", " ", "1"}], ":", 
+      RowBox[{"Annulus", " ", "D"}]}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Sqrt", "[", "2", "]"}], "<", "r", "<", 
+       RowBox[{"Sqrt", "[", "5", "]"}]}], "}"}]}], ",", 
+    RowBox[{
+     RowBox[{"f", 
+      RowBox[{"(", "zbar", ")"}]}], "=", 
+     RowBox[{"2", "/", "zbar"}]}]}], "*)"}], "\n", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+     "==="}], "="}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"Style", "[", 
+     RowBox[{"\"\<=== EXAMPLE 1: Annulus {Sqrt[2] < r < Sqrt[5]} ===\>\"", ",",
+       "Bold", ",", "15", ",", "Blue"}], "]"}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"rExpr", "=", 
+    RowBox[{"Sqrt", "[", 
+     RowBox[{
+      RowBox[{"x", "^", "2"}], "+", 
+      RowBox[{"y", "^", "2"}]}], "]"}]}], ";"}], "\n", 
+  RowBox[{"(*", 
+   RowBox[{"n1", ",", 
+    RowBox[{"n2", " ", "in", " ", "Cartesian", " ", "coordinates"}]}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"n1Ex1", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"x", "+", 
+        RowBox[{"I", "*", "y"}]}], ")"}], "/", "rExpr"}], ")"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"1", "/", "rExpr"}], "+", 
+      RowBox[{"I", "*", 
+       RowBox[{
+        RowBox[{"Sqrt", "[", 
+         RowBox[{
+          RowBox[{"rExpr", "^", "2"}], "-", "1"}], "]"}], "/", "rExpr"}]}]}], 
+     ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"n2Ex1", "=", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"x", "+", 
+         RowBox[{"I", "*", "y"}]}], ")"}], "/", "rExpr"}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "rExpr"}], "+", 
+       RowBox[{"I", "*", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", 
+          RowBox[{
+           RowBox[{"rExpr", "^", "2"}], "-", "1"}], "]"}], "/", "rExpr"}]}]}],
+       ")"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"n1x1", "=", 
+   RowBox[{"ComplexExpand", "[", 
+    RowBox[{"Re", "[", "n1Ex1", "]"}], "]"}]}], ";", 
+  RowBox[{"n1y1", "=", 
+   RowBox[{"ComplexExpand", "[", 
+    RowBox[{"Im", "[", "n1Ex1", "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"n2x1", "=", 
+    RowBox[{"ComplexExpand", "[", 
+     RowBox[{"Re", "[", "n2Ex1", "]"}], "]"}]}], ";", 
+   RowBox[{"n2y1", "=", 
+    RowBox[{"ComplexExpand", "[", 
+     RowBox[{"Im", "[", "n2Ex1", "]"}], "]"}]}], ";"}], "\[IndentingNewLine]",
+   "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Shared", " ", "curvature", " ", "w"}], "=", 
+    RowBox[{"s", "+", 
+     RowBox[{"i", " ", "b"}]}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"s1Ex1", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{"n1x1", ",", "x"}], "]"}], "+", 
+      RowBox[{"D", "[", 
+       RowBox[{"n1y1", ",", "y"}], "]"}]}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", "\[Element]", "Reals"}], ",", 
+        RowBox[{"y", "\[Element]", "Reals"}], ",", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"x", "^", "2"}], "+", 
+          RowBox[{"y", "^", "2"}]}], ">", "1"}]}], "}"}]}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"b1Ex1", "=", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{"n1y1", ",", "x"}], "]"}], "-", 
+       RowBox[{"D", "[", 
+        RowBox[{"n1x1", ",", "y"}], "]"}]}], ",", 
+      RowBox[{"Assumptions", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "\[Element]", "Reals"}], ",", 
+         RowBox[{"y", "\[Element]", "Reals"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"x", "^", "2"}], "+", 
+           RowBox[{"y", "^", "2"}]}], ">", "1"}]}], "}"}]}]}], "]"}]}], ";"}],
+   "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Stress", " ", "G", 
+     RowBox[{"(", "r", ")"}], " ", "and", " ", "Euler"}], "-", 
+    RowBox[{"Lagrange", " ", "checks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"GEx1", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{"rExpr", "^", "2"}], "-", "1"}], "]"}], "-", 
+      RowBox[{"3", "/", "2"}]}], ")"}], "-", 
+    RowBox[{"I", "*", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"rExpr", "^", "2"}], "-", "3"}], ")"}], "/", "2"}]}]}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dzGEx1", "=", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{
+      RowBox[{"dz", "[", "GEx1", "]"}], ",", 
+      RowBox[{"Assumptions", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "\[Element]", "Reals"}], ",", 
+         RowBox[{"y", "\[Element]", "Reals"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"x", "^", "2"}], "+", 
+           RowBox[{"y", "^", "2"}]}], ">", "1"}]}], "}"}]}]}], "]"}]}], ";"}],
+   "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"EL1Ex1", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"ComplexExpand", "[", 
+      RowBox[{"Im", "[", 
+       RowBox[{"n1Ex1", "*", "dzGEx1"}], "]"}], "]"}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", "\[Element]", "Reals"}], ",", 
+        RowBox[{"y", "\[Element]", "Reals"}], ",", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"x", "^", "2"}], "+", 
+          RowBox[{"y", "^", "2"}]}], ">", "1"}]}], "}"}]}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Re1Ex1", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"ComplexExpand", "[", 
+      RowBox[{"Re", "[", 
+       RowBox[{"n1Ex1", "*", "dzGEx1"}], "]"}], "]"}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", "\[Element]", "Reals"}], ",", 
+        RowBox[{"y", "\[Element]", "Reals"}], ",", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"x", "^", "2"}], "+", 
+          RowBox[{"y", "^", "2"}]}], ">", "1"}]}], "}"}]}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"EL2Ex1", "=", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{
+      RowBox[{"ComplexExpand", "[", 
+       RowBox[{"Im", "[", 
+        RowBox[{"n2Ex1", "*", "dzGEx1"}], "]"}], "]"}], ",", 
+      RowBox[{"Assumptions", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "\[Element]", "Reals"}], ",", 
+         RowBox[{"y", "\[Element]", "Reals"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"x", "^", "2"}], "+", 
+           RowBox[{"y", "^", "2"}]}], ">", "1"}]}], "}"}]}]}], "]"}]}], ";"}],
+   "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<Ex1 checks -> s = \>\"", ",", "s1Ex1", ",", "\"\<, b = \>\"", 
+    ",", "b1Ex1"}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<Ex1 checks -> Im(n1*dzG) = \>\"", ",", "EL1Ex1", 
+     ",", "\"\<, Re(n1*dzG) = \>\"", ",", "Re1Ex1", 
+     ",", "\"\<, Im(n2*dzG) = \>\"", ",", "EL2Ex1"}], "]"}], ";"}], 
+  "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"Annulus", " ", "boundary", " ", "graphics"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"annulusBounds", "=", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{"{", 
+     RowBox[{"Black", ",", "Thick", ",", 
+      RowBox[{"Circle", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], ",", 
+        RowBox[{"Sqrt", "[", "2", "]"}]}], "]"}], ",", 
+      RowBox[{"Circle", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], ",", 
+        RowBox[{"Sqrt", "[", "5", "]"}]}], "]"}]}], "}"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"annulusRegion", "=", 
+    RowBox[{"Function", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"x", ",", "y"}], "}"}], ",", 
+      RowBox[{"2", "<", 
+       RowBox[{
+        RowBox[{"x", "^", "2"}], "+", 
+        RowBox[{"y", "^", "2"}]}], "<", "5"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p1N1", "=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"VectorPlot", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"n1x1", ",", "n1y1"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"RegionFunction", "->", "annulusRegion"}], ",", 
+        RowBox[{"VectorStyle", "->", "Blue"}], ",", 
+        RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+        RowBox[{"VectorPoints", "->", "16"}], ",", 
+        RowBox[{"VectorScale", "->", 
+         RowBox[{"{", 
+          RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}], ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          
+          RowBox[{"\"\<Director n1 (stationary)\>\"", ",", "Bold", ",", 
+           "12"}], "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "320"}]}], "]"}], ",", "annulusBounds"}], 
+     "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p1N2", "=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"VectorPlot", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"n2x1", ",", "n2y1"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"RegionFunction", "->", "annulusRegion"}], ",", 
+        RowBox[{"VectorStyle", "->", "Red"}], ",", 
+        RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+        RowBox[{"VectorPoints", "->", "16"}], ",", 
+        RowBox[{"VectorScale", "->", 
+         RowBox[{"{", 
+          RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}], ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          
+          RowBox[{"\"\<Twin n2 (non-stationary)\>\"", ",", "Bold", ",", 
+           "12"}], "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "320"}]}], "]"}], ",", "annulusBounds"}], 
+     "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p1Overlay", "=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"VectorPlot", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"n1x1", ",", "n1y1"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"RegionFunction", "->", "annulusRegion"}], ",", 
+        RowBox[{"VectorStyle", "->", "Blue"}], ",", 
+        RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+        RowBox[{"VectorPoints", "->", "14"}], ",", 
+        RowBox[{"VectorScale", "->", 
+         RowBox[{"{", 
+          RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}]}], "]"}], 
+      ",", 
+      RowBox[{"VectorPlot", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"n2x1", ",", "n2y1"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"RegionFunction", "->", "annulusRegion"}], ",", 
+        RowBox[{"VectorStyle", "->", "Red"}], ",", 
+        RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+        RowBox[{"VectorPoints", "->", "14"}], ",", 
+        RowBox[{"VectorScale", "->", 
+         RowBox[{"{", 
+          RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}]}], "]"}], 
+      ",", "annulusBounds", ",", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Overlay: n1 (Blue) vs n2 (Red)\>\"", ",", "Bold", ",", 
+         "12"}], "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "320"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p1Splay", "=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"DensityPlot", "[", 
+       RowBox[{"0", ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"RegionFunction", "->", "annulusRegion"}], ",", 
+        RowBox[{"ColorFunction", "->", "\"\<TemperatureMap\>\""}], ",", 
+        RowBox[{"ColorFunctionScaling", "->", "False"}], ",", 
+        RowBox[{"PlotRange", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], ",", 
+        RowBox[{"PlotLegends", "->", 
+         RowBox[{"BarLegend", "[", 
+          RowBox[{"{", 
+           RowBox[{"\"\<TemperatureMap\>\"", ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}], "]"}]}], ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Shared Splay: s = 0\>\"", ",", "Bold", ",", "12"}], 
+          "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "320"}]}], "]"}], ",", "annulusBounds"}], 
+     "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p1Bend", "=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"DensityPlot", "[", 
+       RowBox[{
+        RowBox[{"1", "/", 
+         RowBox[{"Sqrt", "[", 
+          RowBox[{
+           RowBox[{"x", "^", "2"}], "+", 
+           RowBox[{"y", "^", "2"}], "-", "1"}], "]"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", 
+          RowBox[{"-", "2.35"}], ",", "2.35"}], "}"}], ",", 
+        RowBox[{"RegionFunction", "->", "annulusRegion"}], ",", 
+        RowBox[{"ColorFunction", "->", "\"\<TemperatureMap\>\""}], ",", 
+        RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+        RowBox[{"PlotPoints", "->", "50"}], ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          
+          RowBox[{"\"\<Shared Bend: b = 1/Sqrt[r^2 - 1]\>\"", ",", "Bold", ",",
+            "12"}], "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "320"}]}], "]"}], ",", "annulusBounds"}], 
+     "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"Energy", " ", "curves", " ", 
+    RowBox[{"E", "[", 
+     RowBox[{"theta_k", "+", 
+      RowBox[{"eps", "*", "eta"}]}], "]"}], " ", "for", " ", "Example", " ", 
+    "1"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"s0Ex1", "[", "r_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"3", "/", "2"}], "-", 
+    RowBox[{"Sqrt", "[", 
+     RowBox[{
+      RowBox[{"r", "^", "2"}], "-", "1"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"b0Ex1", "[", "r_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"1", "/", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{
+       RowBox[{"r", "^", "2"}], "-", "1"}], "]"}]}], "-", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"r", "^", "2"}], "-", "3"}], ")"}], "/", "2"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"etaEx1", "[", "r_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"r", "^", "2"}], "-", "2"}], ")"}], "*", 
+    RowBox[{"(", 
+     RowBox[{"5", "-", 
+      RowBox[{"r", "^", "2"}]}], ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"etaPEx1", "[", "r_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"etaEx1", "[", "rr", "]"}], ",", "rr"}], "]"}], "/.", " ", 
+    RowBox[{"rr", "->", "r"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"betaEx1", "[", "r_", "]"}], ":=", 
+   RowBox[{"ArcCos", "[", 
+    RowBox[{"1", "/", "r"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"betaPEx1", "[", "r_", "]"}], ":=", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"r", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{
+         RowBox[{"r", "^", "2"}], "-", "1"}], "]"}]}], ")"}]}]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"E1Ex1", "[", 
+     RowBox[{"eps_", "?", "NumericQ"}], "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"psi", ",", "psiP", ",", "sVal", ",", "bVal"}], "}"}], ",", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"psi", "=", 
+           RowBox[{
+            RowBox[{"betaEx1", "[", "r", "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etaEx1", "[", "r", "]"}]}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"psiP", "=", 
+           RowBox[{
+            RowBox[{"betaPEx1", "[", "r", "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etaPEx1", "[", "r", "]"}]}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"sVal", "=", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"-", 
+              RowBox[{"Sin", "[", "psi", "]"}]}], "*", "psiP"}], "+", 
+            RowBox[{
+             RowBox[{"Cos", "[", "psi", "]"}], "/", "r"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"bVal", "=", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"Cos", "[", "psi", "]"}], "*", "psiP"}], "+", 
+            RowBox[{
+             RowBox[{"Sin", "[", "psi", "]"}], "/", "r"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"sVal", "-", 
+                RowBox[{"s0Ex1", "[", "r", "]"}]}], ")"}], "^", "2"}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"bVal", "-", 
+                RowBox[{"b0Ex1", "[", "r", "]"}]}], ")"}], "^", "2"}]}], 
+            ")"}], "*", "r"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"r", ",", 
+           RowBox[{"Sqrt", "[", "2", "]"}], ",", 
+           RowBox[{"Sqrt", "[", "5", "]"}]}], "}"}]}], "]"}]}]}], "]"}]}], 
+   ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"E2Ex1", "[", 
+     RowBox[{"eps_", "?", "NumericQ"}], "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"psi", ",", "psiP", ",", "sVal", ",", "bVal"}], "}"}], ",", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"NIntegrate", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"psi", "=", 
+           RowBox[{"Pi", "-", 
+            RowBox[{"betaEx1", "[", "r", "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etaEx1", "[", "r", "]"}]}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"psiP", "=", 
+           RowBox[{
+            RowBox[{"-", 
+             RowBox[{"betaPEx1", "[", "r", "]"}]}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etaPEx1", "[", "r", "]"}]}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"sVal", "=", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"-", 
+              RowBox[{"Sin", "[", "psi", "]"}]}], "*", "psiP"}], "+", 
+            RowBox[{
+             RowBox[{"Cos", "[", "psi", "]"}], "/", "r"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"bVal", "=", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"Cos", "[", "psi", "]"}], "*", "psiP"}], "+", 
+            RowBox[{
+             RowBox[{"Sin", "[", "psi", "]"}], "/", "r"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"sVal", "-", 
+                RowBox[{"s0Ex1", "[", "r", "]"}]}], ")"}], "^", "2"}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"bVal", "-", 
+                RowBox[{"b0Ex1", "[", "r", "]"}]}], ")"}], "^", "2"}]}], 
+            ")"}], "*", "r"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"r", ",", 
+           RowBox[{"Sqrt", "[", "2", "]"}], ",", 
+           RowBox[{"Sqrt", "[", "5", "]"}]}], "}"}]}], "]"}]}]}], "]"}]}], 
+   ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"epsList1", "=", 
+   RowBox[{"Subdivide", "[", 
+    RowBox[{
+     RowBox[{"-", "0.14"}], ",", "0.08", ",", "36"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"pts1A", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"ep", ",", 
+       RowBox[{"E1Ex1", "[", "ep", "]"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ep", ",", "epsList1"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"pts1B", "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"ep", ",", 
+        RowBox[{"E2Ex1", "[", "ep", "]"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ep", ",", "epsList1"}], "}"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<Ex1 Energy check at eps=0: E[n1]=\>\"", ",", 
+     RowBox[{"E1Ex1", "[", "0", "]"}], ",", "\"\<, E[n2]=\>\"", ",", 
+     RowBox[{"E2Ex1", "[", "0", "]"}], ",", "\"\< (exact Pi = \>\"", ",", 
+     RowBox[{"N", "[", "Pi", "]"}], ",", "\"\<)\>\""}], "]"}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p1Energy", "=", 
+    RowBox[{"ListLinePlot", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"pts1A", ",", "pts1B"}], "}"}], ",", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"Blue", ",", "Thick"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"Red", ",", "Thick", ",", "Dashed"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotLegends", "->", 
+       RowBox[{"Placed", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<E[theta1 + eps*eta] (local min)\>\"", 
+           ",", "\"\<E[theta2 + eps*eta] (drops below Pi)\>\""}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0.52", ",", "0.84"}], "}"}]}], "]"}]}], ",", 
+      RowBox[{"Epilog", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"Gray", ",", "Dotted", ",", 
+           RowBox[{"Line", "[", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"-", "0.14"}], ",", "Pi"}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"0.08", ",", "Pi"}], "}"}]}], "}"}], "]"}]}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"Purple", ",", 
+           RowBox[{"PointSize", "[", "0.024", "]"}], ",", 
+           RowBox[{"Point", "[", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "Pi"}], "}"}], "]"}]}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<eps\>\"", ",", "\"\<E[theta_k + eps*eta]\>\""}], "}"}]}],
+       ",", 
+      RowBox[{"PlotRange", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "0.14"}], ",", "0.08"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"1.0", ",", "5.5"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Energy Profile (E0 = Pi)\>\"", ",", "Bold", ",", "12"}], 
+        "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "340"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"Row", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"p1N1", ",", "p1N2", ",", "p1Overlay"}], "}"}], ",", 
+     RowBox[{"Spacer", "[", "8", "]"}]}], "]"}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"Row", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"p1Splay", ",", "p1Bend", ",", "p1Energy"}], "}"}], ",", 
+      RowBox[{"Spacer", "[", "8", "]"}]}], "]"}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex1_annulus_n1.png\>\""}], "}"}], "]"}], ",",
+     "p1N1", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex1_annulus_n2.png\>\""}], "}"}], "]"}], ",",
+     "p1N2", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex1_annulus_overlay.png\>\""}], "}"}], 
+     "]"}], ",", "p1Overlay", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex1_annulus_splay.png\>\""}], "}"}], "]"}], 
+    ",", "p1Splay", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex1_annulus_bend.png\>\""}], "}"}], "]"}], ",",
+     "p1Bend", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Export", "[", 
+    RowBox[{
+     RowBox[{"FileNameJoin", "[", 
+      RowBox[{"{", 
+       RowBox[{"outDir", ",", "\"\<ex1_annulus_energy.png\>\""}], "}"}], 
+      "]"}], ",", "p1Energy", ",", 
+     RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+     "==="}], "="}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"EXAMPLE", " ", "2"}], ":", 
+      RowBox[{"Closed", " ", "Square", " ", "D"}]}], "=", 
+     RowBox[{
+      RowBox[{"[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "2"}], ",", 
+        RowBox[{"1", "/", "2"}]}], "]"}], " ", 
+      RowBox[{"x", "[", 
+       RowBox[{"0", ",", "1"}], "]"}]}]}], ",", 
+    RowBox[{
+     RowBox[{"f", 
+      RowBox[{"(", "zbar", ")"}]}], "=", 
+     RowBox[{"Exp", "[", "zbar", "]"}]}]}], "*)"}], "\n", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+     "==="}], "="}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<\\n\>\"", ",", 
+     RowBox[{"Style", "[", 
+      RowBox[{"\"\<=== EXAMPLE 2: Closed Square [-1/2, 1/2] x [0, 1] ===\>\"",
+        ",", "Bold", ",", "15", ",", "Blue"}], "]"}]}], "]"}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"n1Ex2", "=", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "I"}], "*", "y"}], "]"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Exp", "[", "x", "]"}], "/", "2"}], "+", 
+      RowBox[{"I", "*", 
+       RowBox[{
+        RowBox[{"Sqrt", "[", 
+         RowBox[{"4", "-", 
+          RowBox[{"Exp", "[", 
+           RowBox[{"2", "*", "x"}], "]"}]}], "]"}], "/", "2"}]}]}], ")"}]}]}],
+   ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"n2Ex2", "=", 
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{
+       RowBox[{"-", "I"}], "*", "y"}], "]"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"Exp", "[", "x", "]"}]}], "/", "2"}], "+", 
+       RowBox[{"I", "*", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"4", "-", 
+           RowBox[{"Exp", "[", 
+            RowBox[{"2", "*", "x"}], "]"}]}], "]"}], "/", "2"}]}]}], 
+      ")"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"n1x2", "=", 
+   RowBox[{"ComplexExpand", "[", 
+    RowBox[{"Re", "[", "n1Ex2", "]"}], "]"}]}], ";", 
+  RowBox[{"n1y2", "=", 
+   RowBox[{"ComplexExpand", "[", 
+    RowBox[{"Im", "[", "n1Ex2", "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"n2x2", "=", 
+    RowBox[{"ComplexExpand", "[", 
+     RowBox[{"Re", "[", "n2Ex2", "]"}], "]"}]}], ";", 
+   RowBox[{"n2y2", "=", 
+    RowBox[{"ComplexExpand", "[", 
+     RowBox[{"Im", "[", "n2Ex2", "]"}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"s1Ex2", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"D", "[", 
+       RowBox[{"n1x2", ",", "x"}], "]"}], "+", 
+      RowBox[{"D", "[", 
+       RowBox[{"n1y2", ",", "y"}], "]"}]}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", "\[Element]", "Reals"}], ",", 
+        RowBox[{"y", "\[Element]", "Reals"}], ",", 
+        RowBox[{"x", "<", 
+         RowBox[{"Log", "[", "2", "]"}]}]}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"b1Ex2", "=", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{"n1y2", ",", "x"}], "]"}], "-", 
+       RowBox[{"D", "[", 
+        RowBox[{"n1x2", ",", "y"}], "]"}]}], ",", 
+      RowBox[{"Assumptions", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "\[Element]", "Reals"}], ",", 
+         RowBox[{"y", "\[Element]", "Reals"}], ",", 
+         RowBox[{"x", "<", 
+          RowBox[{"Log", "[", "2", "]"}]}]}], "}"}]}]}], "]"}]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"GEx2", "=", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{"I", "*", "y"}], "]"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Exp", "[", 
+        RowBox[{"-", "x"}], "]"}], "*", 
+       RowBox[{"(", 
+        RowBox[{"3", "-", 
+         RowBox[{"2", "*", 
+          RowBox[{"Sqrt", "[", 
+           RowBox[{"4", "-", 
+            RowBox[{"Exp", "[", 
+             RowBox[{"2", "*", "x"}], "]"}]}], "]"}]}]}], ")"}]}], "+", 
+      RowBox[{"2", "*", "I", "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Exp", "[", 
+          RowBox[{"-", "x"}], "]"}], "-", "1"}], ")"}]}]}], ")"}]}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dzGEx2", "=", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{
+      RowBox[{"dz", "[", "GEx2", "]"}], ",", 
+      RowBox[{"Assumptions", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "\[Element]", "Reals"}], ",", 
+         RowBox[{"y", "\[Element]", "Reals"}], ",", 
+         RowBox[{"x", "<", 
+          RowBox[{"Log", "[", "2", "]"}]}]}], "}"}]}]}], "]"}]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"EL1Ex2", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"ComplexExpand", "[", 
+      RowBox[{"Im", "[", 
+       RowBox[{"n1Ex2", "*", "dzGEx2"}], "]"}], "]"}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", "\[Element]", "Reals"}], ",", 
+        RowBox[{"y", "\[Element]", "Reals"}], ",", 
+        RowBox[{"x", "<", 
+         RowBox[{"Log", "[", "2", "]"}]}]}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Re1Ex2", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"ComplexExpand", "[", 
+      RowBox[{"Re", "[", 
+       RowBox[{"n1Ex2", "*", "dzGEx2"}], "]"}], "]"}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", "\[Element]", "Reals"}], ",", 
+        RowBox[{"y", "\[Element]", "Reals"}], ",", 
+        RowBox[{"x", "<", 
+         RowBox[{"Log", "[", "2", "]"}]}]}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"EL2Ex2", "=", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{
+      RowBox[{"ComplexExpand", "[", 
+       RowBox[{"Im", "[", 
+        RowBox[{"n2Ex2", "*", "dzGEx2"}], "]"}], "]"}], ",", 
+      RowBox[{"Assumptions", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "\[Element]", "Reals"}], ",", 
+         RowBox[{"y", "\[Element]", "Reals"}], ",", 
+         RowBox[{"x", "<", 
+          RowBox[{"Log", "[", "2", "]"}]}]}], "}"}]}]}], "]"}]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"\"\<Ex2 checks -> s = \>\"", ",", "s1Ex2", ",", "\"\<, b = \>\"", 
+    ",", "b1Ex2"}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<Ex2 checks -> Im(n1*dzG) = \>\"", ",", "EL1Ex2", 
+     ",", "\"\<, Re(n1*dzG) = \>\"", ",", "Re1Ex2", 
+     ",", "\"\<, Im(n2*dzG) = \>\"", ",", "EL2Ex2"}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p2N1", "=", 
+    RowBox[{"VectorPlot", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"n1x2", ",", "n1y2"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "0.5"}], ",", "0.5"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+      RowBox[{"VectorStyle", "->", "Blue"}], ",", 
+      RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+      RowBox[{"VectorPoints", "->", "13"}], ",", 
+      RowBox[{"VectorScale", "->", 
+       RowBox[{"{", 
+        RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Director n1 (stationary)\>\"", ",", "Bold", ",", "12"}], 
+        "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "320"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p2N2", "=", 
+    RowBox[{"VectorPlot", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"n2x2", ",", "n2y2"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "0.5"}], ",", "0.5"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+      RowBox[{"VectorStyle", "->", "Red"}], ",", 
+      RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+      RowBox[{"VectorPoints", "->", "13"}], ",", 
+      RowBox[{"VectorScale", "->", 
+       RowBox[{"{", 
+        RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Twin n2 (non-stationary)\>\"", ",", "Bold", ",", "12"}], 
+        "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "320"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p2Overlay", "=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"VectorPlot", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"n1x2", ",", "n1y2"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "0.5"}], ",", "0.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+        RowBox[{"VectorStyle", "->", "Blue"}], ",", 
+        RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+        RowBox[{"VectorPoints", "->", "11"}], ",", 
+        RowBox[{"VectorScale", "->", 
+         RowBox[{"{", 
+          RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}]}], "]"}], 
+      ",", 
+      RowBox[{"VectorPlot", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"n2x2", ",", "n2y2"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", 
+          RowBox[{"-", "0.5"}], ",", "0.5"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+        RowBox[{"VectorStyle", "->", "Red"}], ",", 
+        RowBox[{"VectorColorFunction", "->", "None"}], ",", 
+        RowBox[{"VectorPoints", "->", "11"}], ",", 
+        RowBox[{"VectorScale", "->", 
+         RowBox[{"{", 
+          RowBox[{"0.045", ",", "Automatic", ",", "None"}], "}"}]}]}], "]"}], 
+      ",", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Overlay: n1 (Blue) vs n2 (Red)\>\"", ",", "Bold", ",", 
+         "12"}], "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "320"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p2Splay", "=", 
+    RowBox[{"DensityPlot", "[", 
+     RowBox[{"s1Ex2", ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "0.5"}], ",", "0.5"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+      RowBox[{"ColorFunction", "->", "\"\<TemperatureMap\>\""}], ",", 
+      RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+      RowBox[{"PlotPoints", "->", "45"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Shared Splay: s(x,y)\>\"", ",", "Bold", ",", "12"}], 
+        "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "320"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p2Bend", "=", 
+    RowBox[{"DensityPlot", "[", 
+     RowBox[{"b1Ex2", ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "0.5"}], ",", "0.5"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+      RowBox[{"ColorFunction", "->", "\"\<TemperatureMap\>\""}], ",", 
+      RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+      RowBox[{"PlotPoints", "->", "45"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<x\>\"", ",", "\"\<y\>\""}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Shared Bend: b(x,y)\>\"", ",", "Bold", ",", "12"}], 
+        "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "320"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Reference", " ", "fields", " ", "s0"}], ",", 
+    RowBox[{
+     RowBox[{"b0", " ", "from", " ", "G"}], "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"s", "-", "s0"}], ")"}], "-", 
+      RowBox[{"i", 
+       RowBox[{"(", 
+        RowBox[{"b", "-", "b0"}], ")"}]}]}]}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"s0Ex2", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{"ComplexExpand", "[", 
+    RowBox[{"s1Ex2", "-", 
+     RowBox[{"Re", "[", "GEx2", "]"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"b0Ex2", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"ComplexExpand", "[", 
+     RowBox[{"b1Ex2", "+", 
+      RowBox[{"Im", "[", "GEx2", "]"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"theta1Ex2", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+   RowBox[{
+    RowBox[{"-", "y"}], "+", 
+    RowBox[{"ArcCos", "[", 
+     RowBox[{
+      RowBox[{"Exp", "[", "x", "]"}], "/", "2"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"theta2Ex2", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+   RowBox[{
+    RowBox[{"-", "y"}], "+", "Pi", "-", 
+    RowBox[{"ArcCos", "[", 
+     RowBox[{
+      RowBox[{"Exp", "[", "x", "]"}], "/", "2"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"etaEx2", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+    RowBox[{
+     RowBox[{"Cos", "[", 
+      RowBox[{"Pi", "*", "x"}], "]"}], "*", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"Pi", "*", "y"}], "]"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"th1x", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{"D", "[", 
+    RowBox[{
+     RowBox[{"theta1Ex2", "[", 
+      RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}]}], ";", 
+  RowBox[{
+   RowBox[{"th1y", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{"D", "[", 
+    RowBox[{
+     RowBox[{"theta1Ex2", "[", 
+      RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"th2x", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{"D", "[", 
+    RowBox[{
+     RowBox[{"theta2Ex2", "[", 
+      RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}]}], ";", 
+  RowBox[{
+   RowBox[{"th2y", "[", 
+    RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+   RowBox[{"D", "[", 
+    RowBox[{
+     RowBox[{"theta2Ex2", "[", 
+      RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"etax", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"etaEx2", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], ",", "x"}], "]"}]}], ";", 
+   RowBox[{
+    RowBox[{"etay", "[", 
+     RowBox[{"x_", ",", "y_"}], "]"}], "=", 
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"etaEx2", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], ",", "y"}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"E1Ex2", "[", 
+     RowBox[{"eps_", "?", "NumericQ"}], "]"}], ":=", 
+    RowBox[{"NIntegrate", "[", 
+     RowBox[{
+      RowBox[{"With", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"th", "=", 
+           RowBox[{
+            RowBox[{"theta1Ex2", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etaEx2", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}]}]}], ",", 
+          RowBox[{"tx", "=", 
+           RowBox[{
+            RowBox[{"th1x", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etax", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}]}]}], ",", 
+          RowBox[{"ty", "=", 
+           RowBox[{
+            RowBox[{"th1y", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etay", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}]}]}]}], "}"}], ",", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"-", 
+               RowBox[{"Sin", "[", "th", "]"}]}], "*", "tx"}], "+", 
+             RowBox[{
+              RowBox[{"Cos", "[", "th", "]"}], "*", "ty"}], "-", 
+             RowBox[{"s0Ex2", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}], ")"}], "^", "2"}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"Cos", "[", "th", "]"}], "*", "tx"}], "+", 
+             RowBox[{
+              RowBox[{"Sin", "[", "th", "]"}], "*", "ty"}], "-", 
+             RowBox[{"b0Ex2", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}], ")"}], "^", "2"}]}], ")"}]}], 
+       "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "2"}], ",", 
+        RowBox[{"1", "/", "2"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+      RowBox[{"Method", "->", "\"\<GaussKronrodRule\>\""}], ",", 
+      RowBox[{"PrecisionGoal", "->", "6"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"E2Ex2", "[", 
+     RowBox[{"eps_", "?", "NumericQ"}], "]"}], ":=", 
+    RowBox[{"NIntegrate", "[", 
+     RowBox[{
+      RowBox[{"With", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"th", "=", 
+           RowBox[{
+            RowBox[{"theta2Ex2", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etaEx2", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}]}]}], ",", 
+          RowBox[{"tx", "=", 
+           RowBox[{
+            RowBox[{"th2x", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etax", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}]}]}], ",", 
+          RowBox[{"ty", "=", 
+           RowBox[{
+            RowBox[{"th2y", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "+", 
+            RowBox[{"eps", "*", 
+             RowBox[{"etay", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}]}]}]}], "}"}], ",", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"-", 
+               RowBox[{"Sin", "[", "th", "]"}]}], "*", "tx"}], "+", 
+             RowBox[{
+              RowBox[{"Cos", "[", "th", "]"}], "*", "ty"}], "-", 
+             RowBox[{"s0Ex2", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}], ")"}], "^", "2"}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"Cos", "[", "th", "]"}], "*", "tx"}], "+", 
+             RowBox[{
+              RowBox[{"Sin", "[", "th", "]"}], "*", "ty"}], "-", 
+             RowBox[{"b0Ex2", "[", 
+              RowBox[{"x", ",", "y"}], "]"}]}], ")"}], "^", "2"}]}], ")"}]}], 
+       "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "2"}], ",", 
+        RowBox[{"1", "/", "2"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+      RowBox[{"Method", "->", "\"\<GaussKronrodRule\>\""}], ",", 
+      RowBox[{"PrecisionGoal", "->", "6"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"E0Ex2", "=", 
+   RowBox[{"E1Ex2", "[", "0", "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<Ex2 Energy check at eps=0: E[n1] = \>\"", ",", "E0Ex2", 
+     ",", "\"\<, E[n2] = \>\"", ",", 
+     RowBox[{"E2Ex2", "[", "0", "]"}]}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"epsList2", "=", 
+   RowBox[{"Subdivide", "[", 
+    RowBox[{
+     RowBox[{"-", "0.32"}], ",", "0.16", ",", "28"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"pts2A", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"ep", ",", 
+       RowBox[{"E1Ex2", "[", "ep", "]"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"ep", ",", "epsList2"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"pts2B", "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"ep", ",", 
+        RowBox[{"E2Ex2", "[", "ep", "]"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"ep", ",", "epsList2"}], "}"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"p2Energy", "=", 
+    RowBox[{"ListLinePlot", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"pts2A", ",", "pts2B"}], "}"}], ",", 
+      RowBox[{"PlotStyle", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"Blue", ",", "Thick"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"Red", ",", "Thick", ",", "Dashed"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotLegends", "->", 
+       RowBox[{"Placed", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<E[theta1 + eps*eta] (local min)\>\"", 
+           ",", "\"\<E[theta2 + eps*eta] (drops below E0)\>\""}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0.50", ",", "0.84"}], "}"}]}], "]"}]}], ",", 
+      RowBox[{"Epilog", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"Gray", ",", "Dotted", ",", 
+           RowBox[{"Line", "[", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"-", "0.32"}], ",", "E0Ex2"}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"0.16", ",", "E0Ex2"}], "}"}]}], "}"}], "]"}]}], "}"}],
+          ",", 
+         RowBox[{"{", 
+          RowBox[{"Purple", ",", 
+           RowBox[{"PointSize", "[", "0.024", "]"}], ",", 
+           RowBox[{"Point", "[", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "E0Ex2"}], "}"}], "]"}]}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"Frame", "->", "True"}], ",", 
+      RowBox[{"FrameLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<eps\>\"", ",", "\"\<E[theta_k + eps*eta]\>\""}], "}"}]}],
+       ",", 
+      RowBox[{"PlotRange", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "0.32"}], ",", "0.16"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0.60", ",", "1.45"}], "}"}]}], "}"}]}], ",", 
+      RowBox[{"PlotLabel", "->", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<Energy Profile (E0 \\[approx] 0.825)\>\"", ",", "Bold", ",",
+          "12"}], "]"}]}], ",", 
+      RowBox[{"ImageSize", "->", "340"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"Row", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"p2N1", ",", "p2N2", ",", "p2Overlay"}], "}"}], ",", 
+     RowBox[{"Spacer", "[", "8", "]"}]}], "]"}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"Row", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"p2Splay", ",", "p2Bend", ",", "p2Energy"}], "}"}], ",", 
+      RowBox[{"Spacer", "[", "8", "]"}]}], "]"}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex2_square_n1.png\>\""}], "}"}], "]"}], ",",
+     "p2N1", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex2_square_n2.png\>\""}], "}"}], "]"}], ",",
+     "p2N2", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex2_square_overlay.png\>\""}], "}"}], "]"}],
+     ",", "p2Overlay", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex2_square_splay.png\>\""}], "}"}], "]"}], ",",
+     "p2Splay", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Export", "[", 
+   RowBox[{
+    RowBox[{"FileNameJoin", "[", 
+     RowBox[{"{", 
+      RowBox[{"outDir", ",", "\"\<ex2_square_bend.png\>\""}], "}"}], "]"}], ",",
+     "p2Bend", ",", 
+    RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Export", "[", 
+    RowBox[{
+     RowBox[{"FileNameJoin", "[", 
+      RowBox[{"{", 
+       RowBox[{"outDir", ",", "\"\<ex2_square_energy.png\>\""}], "}"}], "]"}],
+      ",", "p2Energy", ",", 
+     RowBox[{"ImageResolution", "->", "300"}]}], "]"}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"Style", "[", 
+    RowBox[{
+     RowBox[{"\"\<\\nAll 12 plots exported successfully to:\\n\>\"", "<>", 
+      "outDir"}], ",", "Bold", ",", "13", ",", 
+     RowBox[{"Darker", "[", "Green", "]"}]}], "]"}], "]"}], ";"}]}], "Input",
+ CellChangeTimes->{{4.005811143865238*^9, 
+  4.005811143865238*^9}},ExpressionUUID->"4484cc3b-8766-dc45-9a7a-\
+2143dea068c8"]
+},
+WindowSize->{1440, 741.75},
+WindowMargins->{{Automatic, 1146}, {Automatic, -6}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"bc0eaaf2-e142-3e47-aeeb-573ceee0d7b2"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 54982, 1594, 3472, "Input",ExpressionUUID->"4484cc3b-8766-dc45-9a7a-2143dea068c8"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
