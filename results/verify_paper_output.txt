@@ -1,0 +1,314 @@
+
+==============================================================================================================
+1. Complex formulation: Eqs. (1)-(3)
+==============================================================================================================
+  [PASS] 2 d_z (Fx + i Fy) = div F + i curl F  (generic vector field)                           max err 1.8e-15  (tol 1e-09)
+  [PASS] [linear] Eq.(2): w = 2 d_z n = s + i b with s = div n, b = curl n                      max err 2.5e-16  (tol 1e-07)
+  [PASS] [linear] Eq.(2): s = nperp.grad(theta), b = n.grad(theta)                              max err 2.5e-13  (tol 1e-07)
+  [PASS] [linear] Eq.(1): b^2 + s^2 + n.grad s - nperp.grad b = 0                               max err 2.1e-10  (tol 1e-06)
+  [PASS] [linear] Re(nbar 2w_zbar) = n.grad s - nperp.grad b                                    max err 6.7e-16  (tol 1e-06)
+  [PASS] [linear] Eq.(3): |w|^2 + Re(nbar 2 w_zbar) = 0                                         max err 2.1e-10  (tol 1e-06)
+  [PASS] [cubic] Eq.(2): w = 2 d_z n = s + i b with s = div n, b = curl n                       max err 1.8e-15  (tol 1e-07)
+  [PASS] [cubic] Eq.(2): s = nperp.grad(theta), b = n.grad(theta)                               max err 1.7e-08  (tol 1e-07)
+  [PASS] [cubic] Eq.(1): b^2 + s^2 + n.grad s - nperp.grad b = 0                                max err 2.0e-07  (tol 1e-06)
+  [PASS] [cubic] Re(nbar 2w_zbar) = n.grad s - nperp.grad b                                     max err 2.8e-14  (tol 1e-06)
+  [PASS] [cubic] Eq.(3): |w|^2 + Re(nbar 2 w_zbar) = 0                                          max err 2.0e-07  (tol 1e-06)
+  [PASS] [trig] Eq.(2): w = 2 d_z n = s + i b with s = div n, b = curl n                        max err 1.6e-16  (tol 1e-07)
+  [PASS] [trig] Eq.(2): s = nperp.grad(theta), b = n.grad(theta)                                max err 9.5e-13  (tol 1e-07)
+  [PASS] [trig] Eq.(1): b^2 + s^2 + n.grad s - nperp.grad b = 0                                 max err 1.6e-10  (tol 1e-06)
+  [PASS] [trig] Re(nbar 2w_zbar) = n.grad s - nperp.grad b                                      max err 3.3e-16  (tol 1e-06)
+  [PASS] [trig] Eq.(3): |w|^2 + Re(nbar 2 w_zbar) = 0                                           max err 1.6e-10  (tol 1e-06)
+  [PASS] [gauss] Eq.(2): w = 2 d_z n = s + i b with s = div n, b = curl n                       max err 6.2e-17  (tol 1e-07)
+  [PASS] [gauss] Eq.(2): s = nperp.grad(theta), b = n.grad(theta)                               max err 2.2e-13  (tol 1e-07)
+  [PASS] [gauss] Eq.(1): b^2 + s^2 + n.grad s - nperp.grad b = 0                                max err 1.7e-10  (tol 1e-06)
+  [PASS] [gauss] Re(nbar 2w_zbar) = n.grad s - nperp.grad b                                     max err 6.9e-17  (tol 1e-06)
+  [PASS] [gauss] Eq.(3): |w|^2 + Re(nbar 2 w_zbar) = 0                                          max err 1.7e-10  (tol 1e-06)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(2): w = 2 d_z n = s + i b with s = div n, b = curl n            max err 4.6e-16  (tol 1e-07)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(2): s = nperp.grad(theta), b = n.grad(theta)                    max err 1.5e-12  (tol 1e-07)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(1): b^2 + s^2 + n.grad s - nperp.grad b = 0                     max err 2.2e-10  (tol 1e-06)
+  [PASS] [x+y^2/2 (Fig. 4)] Re(nbar 2w_zbar) = n.grad s - nperp.grad b                          max err 4.4e-16  (tol 1e-06)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(3): |w|^2 + Re(nbar 2 w_zbar) = 0                               max err 2.2e-10  (tol 1e-06)
+  [PASS] [linear] hand-coded derivatives of theta agree with finite differences                 max err 8.3e-11  (tol 1e-06)
+  [PASS] [linear] Table I: residual of Eq.(3) on a 201x201 grid of [-1,1]^2 below 3e-12         max err 8.9e-16  (tol 3e-12)
+  [PASS] [linear] Table I: Laplacian column = theta_xx + theta_yy                               max err 0.0e+00  (tol 1e-12)
+  [PASS] [cubic] hand-coded derivatives of theta agree with finite differences                  max err 9.3e-10  (tol 1e-06)
+  [PASS] [cubic] Table I: residual of Eq.(3) on a 201x201 grid of [-1,1]^2 below 3e-12          max err 5.7e-14  (tol 3e-12)
+  [PASS] [cubic] Table I: Laplacian column = theta_xx + theta_yy                                max err 0.0e+00  (tol 1e-12)
+  [PASS] [trig] hand-coded derivatives of theta agree with finite differences                   max err 1.2e-10  (tol 1e-06)
+  [PASS] [trig] Table I: residual of Eq.(3) on a 201x201 grid of [-1,1]^2 below 3e-12           max err 1.1e-15  (tol 3e-12)
+  [PASS] [trig] Table I: Laplacian column = theta_xx + theta_yy                                 max err 0.0e+00  (tol 1e-12)
+  [PASS] [gauss] hand-coded derivatives of theta agree with finite differences                  max err 8.5e-11  (tol 1e-06)
+  [PASS] [gauss] Table I: residual of Eq.(3) on a 201x201 grid of [-1,1]^2 below 3e-12          max err 1.4e-16  (tol 3e-12)
+  [PASS] [gauss] Table I: Laplacian column = theta_xx + theta_yy                                max err 2.2e-16  (tol 1e-12)
+
+==============================================================================================================
+2. Algebraic recovery and two branches: Eqs. (4)-(6), Table I, Fig. 1
+==============================================================================================================
+  [PASS] [linear] Eq.(4): nbar 2w_zbar = -|w|^2 + i Lap(theta)                                  max err 3.7e-10  (tol 1e-06)
+  [PASS] [linear] Table I: Lap(theta) column equals the true Laplacian                          max err 3.3e-10  (tol 1e-06)
+  [PASS] [linear] Eq.(5): R^2 = |2w_zbar|^2 - |w|^4 = (Lap theta)^2   (relative error)          max err 1.4e-10  (tol 1e-08)
+  [PASS] [linear] Table I: R = 0, the branches coalesce and n = n_e                             max err 9.1e-11  (tol 1e-06)
+  [PASS] [linear] text after Eq.(6): 2w_zbar represents grad s + J grad b                       max err 5.0e-16  (tol 1e-06)
+  [PASS] [cubic] Eq.(4): nbar 2w_zbar = -|w|^2 + i Lap(theta)                                   max err 1.4e-07  (tol 1e-06)
+  [PASS] [cubic] Table I: Lap(theta) column equals the true Laplacian                           max err 3.0e-09  (tol 1e-06)
+  [PASS] [cubic] Eq.(5): R^2 = |2w_zbar|^2 - |w|^4 = (Lap theta)^2   (relative error)           max err 5.0e-10  (tol 1e-08)
+  [PASS] [cubic] Eq.(6): n_sigma = n_e + sigma n_o with sigma = -sgn(Lap theta) gives back n    max err 3.1e-09  (tol 1e-05)
+  [PASS] [cubic] text after Eq.(6): 2w_zbar represents grad s + J grad b                        max err 2.8e-14  (tol 1e-06)
+  [PASS] [trig] Eq.(4): nbar 2w_zbar = -|w|^2 + i Lap(theta)                                    max err 2.0e-10  (tol 1e-06)
+  [PASS] [trig] Table I: Lap(theta) column equals the true Laplacian                            max err 3.8e-10  (tol 1e-06)
+  [PASS] [trig] Eq.(5): R^2 = |2w_zbar|^2 - |w|^4 = (Lap theta)^2   (relative error)            max err 4.5e-10  (tol 1e-08)
+  [PASS] [trig] Eq.(6): n_sigma = n_e + sigma n_o with sigma = -sgn(Lap theta) gives back n     max err 2.9e-09  (tol 1e-05)
+  [PASS] [trig] text after Eq.(6): 2w_zbar represents grad s + J grad b                         max err 4.4e-16  (tol 1e-06)
+  [PASS] [gauss] Eq.(4): nbar 2w_zbar = -|w|^2 + i Lap(theta)                                   max err 2.2e-10  (tol 1e-06)
+  [PASS] [gauss] Table I: Lap(theta) column equals the true Laplacian                           max err 1.7e-10  (tol 1e-06)
+  [PASS] [gauss] Eq.(5): R^2 = |2w_zbar|^2 - |w|^4 = (Lap theta)^2   (relative error)           max err 2.3e-10  (tol 1e-08)
+  [PASS] [gauss] Eq.(6): n_sigma = n_e + sigma n_o with sigma = -sgn(Lap theta) gives back n    max err 2.1e-09  (tol 1e-05)
+  [PASS] [gauss] text after Eq.(6): 2w_zbar represents grad s + J grad b                        max err 1.1e-16  (tol 1e-06)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(4): nbar 2w_zbar = -|w|^2 + i Lap(theta)                        max err 1.8e-10  (tol 1e-06)
+  [PASS] [x+y^2/2 (Fig. 4)] Table I: Lap(theta) column equals the true Laplacian                max err 2.2e-10  (tol 1e-06)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(5): R^2 = |2w_zbar|^2 - |w|^4 = (Lap theta)^2   (relative error) max err 1.8e-10  (tol 1e-08)
+  [PASS] [x+y^2/2 (Fig. 4)] Eq.(6): n_sigma = n_e + sigma n_o with sigma = -sgn(Lap theta) gives back n max err 1.4e-10  (tol 1e-05)
+  [PASS] [x+y^2/2 (Fig. 4)] text after Eq.(6): 2w_zbar represents grad s + J grad b             max err 5.0e-16  (tol 1e-06)
+  [PASS] Fig.1: Lap(theta) = -theta for theta = cos x + sin y                                   max err 4.2e-10  (tol 1e-06)
+  [PASS] Fig.1: label "sigma=+1" at (0, 0.62) lies where -sgn(Lap theta) = +1                   
+  [PASS] Fig.1: label "sigma=-1" at (-2.15, -0.75) lies where -sgn(Lap theta) = -1              
+  [PASS] e^{i z zbar}: w = 2 i zbar e^{i z zbar}                                                max err 2.1e-11  (tol 1e-09)
+  [PASS] e^{i z zbar}: R = 4                                                                    max err 6.6e-10  (tol 1e-06)
+  [PASS] e^{i z zbar}: second root = [(z zbar - i)/(z zbar + i)] e^{i z zbar}, unit modulus     max err 9.3e-11  (tol 1e-06)
+  [PASS] e^{i z zbar}: 2 d_z(second root) - w = 4 zbar e^{izz}(z zbar + 2i)/(z zbar + i)^2      max err 8.3e-11  (tol 1e-08)
+
+==============================================================================================================
+3. A(w), B(w) and the closed equation A^2 = B^2: Eqs. (7)-(9)
+==============================================================================================================
+  [PASS] [cubic] Eq.(8) explicit A equals the definition w - 2 d_z n_e                          max err 3.3e-09  (tol 1e-05)
+  [PASS] [cubic] Eq.(9) explicit B equals the definition 2 d_z n_o                              max err 9.6e-08  (tol 1e-05)
+  [PASS] [cubic] physical branch: A = sigma B with sigma = -sgn(6x + 4y)                        max err 4.8e-08  (tol 1e-05)
+  [PASS] [cubic] closed equation A^2 = B^2                                                      max err 6.2e-08  (tol 1e-04)
+  [PASS] [cubic] B != 0, so the director is unique (Fig. 5, test (iii))                         min|B| = 0.174
+  [PASS] [pair f = e^{zbar}] A = 0 and B = 0 (both roots are directors: a partner pair)         max err 2.8e-09  (tol 1e-05)
+  [PASS] [pair f = e^{zbar}] Eqs.(8)-(9) agree with the definitions                             max err 6.4e-10  (tol 1e-04)
+  [PASS] [pair f = zbar/2] A = 0 and B = 0 (both roots are directors: a partner pair)           max err 1.2e-09  (tol 1e-05)
+  [PASS] [pair f = zbar/2] Eqs.(8)-(9) agree with the definitions                               max err 7.7e-11  (tol 1e-04)
+  [PASS] [theta_1 = x + y^2/2] Fig. 5 test (iii): n = n_e + (A/B) n_o gives back n_1, with A/B = -1 max err 4.3e-10  (tol 1e-05)
+
+==============================================================================================================
+4. Partner directors: Eqs. (10)-(14), Fig. 2
+==============================================================================================================
+  [PASS] [f = zbar/2] sample points lie inside 0 < |f| < 2                                      
+  [PASS] [f = zbar/2] f is anti-holomorphic: 2 d_z f = 0                                        max err 1.3e-13  (tol 1e-08)
+  [PASS] [f = zbar/2] d_z(conj f) (finite differences) equals its exact value                   max err 1.0e-13  (tol 1e-09)
+  [PASS] [f = zbar/2] Eq.(10): |n1| = |n2| = 1 and n1 - n2 = f                                  max err 6.7e-16  (tol 1e-12)
+  [PASS] [f = zbar/2] chord geometry: |m|^2 + |f|^2 = 4 and Re(mbar f) = 0 (m perpendicular to f) max err 1.8e-15  (tol 1e-12)
+  [PASS] [f = zbar/2] text after Eq.(10): n2 = -(f/fbar) conj(n1)                               max err 3.1e-16  (tol 1e-12)
+  [PASS] [f = zbar/2] both directors have the same curvature: 2 d_z n1 = 2 d_z n2               max err 2.6e-13  (tol 1e-07)
+  [PASS] [f = zbar/2] Eq.(11): w = -2i f^2 d_z(fbar)/(|f|^3 sqrt(4 - |f|^2))                    max err 8.1e-10  (tol 1e-07)
+  [PASS] [f = zbar/2] closed-form w used in the figures (Eqs. (15)-(17), annulus) equals 2 d_z n1 max err 8.1e-10  (tol 1e-07)
+  [PASS] [f = zbar/2] Eq.(12): n2 = (w_zbar/wbar_z) conj(n1) = e^{2 i alpha} conj(n1), alpha = Arg(Lap n1) max err 1.5e-09  (tol 1e-06)
+  [PASS] [f = zbar/2] Fig. 2: the axis alpha is parallel to m = n1 + n2                         max err 7.7e-10  (tol 1e-06)
+  [PASS] [f = zbar/2] Eq.(13): d_z d_zbar n1 / d_z d_zbar conj(n1) = -f/fbar, so the test expression = f max err 3.1e-09  (tol 1e-05)
+  [PASS] [f = zbar/2] Fig. 2 / Eq.(14): |f|/2 = cos(beta), theta1 = phi + beta, theta2 = phi + pi - beta max err 1.2e-15  (tol 1e-12)
+  [PASS] [f = zbar/2] Eq.(14): Lap theta1 = -Lap theta2 = Lap beta                              max err 7.6e-10  (tol 1e-05)
+  [PASS] [f = zbar/2] partners lie on opposite branches: sgn(Lap theta1) = -sgn(Lap theta2)     
+  [PASS] [f = zbar/2] Eq.(14): n_+ - n_- = 2 n_o = i R / wbar_z                                 max err 1.5e-08  (tol 1e-05)
+  [PASS] [f = e^{zbar}] sample points lie inside 0 < |f| < 2                                    
+  [PASS] [f = e^{zbar}] f is anti-holomorphic: 2 d_z f = 0                                      max err 1.7e-13  (tol 1e-08)
+  [PASS] [f = e^{zbar}] d_z(conj f) (finite differences) equals its exact value                 max err 9.3e-14  (tol 1e-09)
+  [PASS] [f = e^{zbar}] Eq.(10): |n1| = |n2| = 1 and n1 - n2 = f                                max err 7.9e-16  (tol 1e-12)
+  [PASS] [f = e^{zbar}] chord geometry: |m|^2 + |f|^2 = 4 and Re(mbar f) = 0 (m perpendicular to f) max err 1.4e-15  (tol 1e-12)
+  [PASS] [f = e^{zbar}] text after Eq.(10): n2 = -(f/fbar) conj(n1)                             max err 3.3e-16  (tol 1e-12)
+  [PASS] [f = e^{zbar}] both directors have the same curvature: 2 d_z n1 = 2 d_z n2             max err 2.6e-13  (tol 1e-07)
+  [PASS] [f = e^{zbar}] Eq.(11): w = -2i f^2 d_z(fbar)/(|f|^3 sqrt(4 - |f|^2))                  max err 1.5e-10  (tol 1e-07)
+  [PASS] [f = e^{zbar}] closed-form w used in the figures (Eqs. (15)-(17), annulus) equals 2 d_z n1 max err 1.5e-10  (tol 1e-07)
+  [PASS] [f = e^{zbar}] Eq.(12): n2 = (w_zbar/wbar_z) conj(n1) = e^{2 i alpha} conj(n1), alpha = Arg(Lap n1) max err 7.2e-10  (tol 1e-06)
+  [PASS] [f = e^{zbar}] Fig. 2: the axis alpha is parallel to m = n1 + n2                       max err 3.6e-10  (tol 1e-06)
+  [PASS] [f = e^{zbar}] Eq.(13): d_z d_zbar n1 / d_z d_zbar conj(n1) = -f/fbar, so the test expression = f max err 1.4e-09  (tol 1e-05)
+  [PASS] [f = e^{zbar}] Fig. 2 / Eq.(14): |f|/2 = cos(beta), theta1 = phi + beta, theta2 = phi + pi - beta max err 9.8e-16  (tol 1e-12)
+  [PASS] [f = e^{zbar}] Eq.(14): Lap theta1 = -Lap theta2 = Lap beta                            max err 5.7e-10  (tol 1e-05)
+  [PASS] [f = e^{zbar}] partners lie on opposite branches: sgn(Lap theta1) = -sgn(Lap theta2)   
+  [PASS] [f = e^{zbar}] Eq.(14): n_+ - n_- = 2 n_o = i R / wbar_z                               max err 5.8e-08  (tol 1e-05)
+  [PASS] [f = cos(zbar)/2] sample points lie inside 0 < |f| < 2                                 
+  [PASS] [f = cos(zbar)/2] f is anti-holomorphic: 2 d_z f = 0                                   max err 3.8e-13  (tol 1e-08)
+  [PASS] [f = cos(zbar)/2] d_z(conj f) (finite differences) equals its exact value              max err 3.9e-13  (tol 1e-09)
+  [PASS] [f = cos(zbar)/2] Eq.(10): |n1| = |n2| = 1 and n1 - n2 = f                             max err 6.7e-16  (tol 1e-12)
+  [PASS] [f = cos(zbar)/2] chord geometry: |m|^2 + |f|^2 = 4 and Re(mbar f) = 0 (m perpendicular to f) max err 1.8e-15  (tol 1e-12)
+  [PASS] [f = cos(zbar)/2] text after Eq.(10): n2 = -(f/fbar) conj(n1)                          max err 2.5e-16  (tol 1e-12)
+  [PASS] [f = cos(zbar)/2] both directors have the same curvature: 2 d_z n1 = 2 d_z n2          max err 4.5e-13  (tol 1e-07)
+  [PASS] [f = cos(zbar)/2] Eq.(11): w = -2i f^2 d_z(fbar)/(|f|^3 sqrt(4 - |f|^2))               max err 5.6e-09  (tol 1e-07)
+  [PASS] [f = cos(zbar)/2] closed-form w used in the figures (Eqs. (15)-(17), annulus) equals 2 d_z n1 max err 5.6e-09  (tol 1e-07)
+  [PASS] [f = cos(zbar)/2] Eq.(12): n2 = (w_zbar/wbar_z) conj(n1) = e^{2 i alpha} conj(n1), alpha = Arg(Lap n1) max err 2.2e-09  (tol 1e-06)
+  [PASS] [f = cos(zbar)/2] Fig. 2: the axis alpha is parallel to m = n1 + n2                    max err 1.1e-09  (tol 1e-06)
+  [PASS] [f = cos(zbar)/2] Eq.(13): d_z d_zbar n1 / d_z d_zbar conj(n1) = -f/fbar, so the test expression = f max err 4.4e-09  (tol 1e-05)
+  [PASS] [f = cos(zbar)/2] Fig. 2 / Eq.(14): |f|/2 = cos(beta), theta1 = phi + beta, theta2 = phi + pi - beta max err 9.3e-16  (tol 1e-12)
+  [PASS] [f = cos(zbar)/2] Eq.(14): Lap theta1 = -Lap theta2 = Lap beta                         max err 5.9e-10  (tol 1e-05)
+  [PASS] [f = cos(zbar)/2] partners lie on opposite branches: sgn(Lap theta1) = -sgn(Lap theta2) 
+  [PASS] [f = cos(zbar)/2] Eq.(14): n_+ - n_- = 2 n_o = i R / wbar_z                            max err 1.1e-08  (tol 1e-05)
+  [PASS] [f = 2/zbar] sample points lie inside 0 < |f| < 2                                      
+  [PASS] [f = 2/zbar] f is anti-holomorphic: 2 d_z f = 0                                        max err 2.6e-13  (tol 1e-08)
+  [PASS] [f = 2/zbar] d_z(conj f) (finite differences) equals its exact value                   max err 8.3e-13  (tol 1e-09)
+  [PASS] [f = 2/zbar] Eq.(10): |n1| = |n2| = 1 and n1 - n2 = f                                  max err 7.9e-16  (tol 1e-12)
+  [PASS] [f = 2/zbar] chord geometry: |m|^2 + |f|^2 = 4 and Re(mbar f) = 0 (m perpendicular to f) max err 9.8e-16  (tol 1e-12)
+  [PASS] [f = 2/zbar] text after Eq.(10): n2 = -(f/fbar) conj(n1)                               max err 2.2e-16  (tol 1e-12)
+  [PASS] [f = 2/zbar] both directors have the same curvature: 2 d_z n1 = 2 d_z n2               max err 3.4e-13  (tol 1e-07)
+  [PASS] [f = 2/zbar] Eq.(11): w = -2i f^2 d_z(fbar)/(|f|^3 sqrt(4 - |f|^2))                    max err 3.6e-12  (tol 1e-07)
+  [PASS] [f = 2/zbar] closed-form w used in the figures (Eqs. (15)-(17), annulus) equals 2 d_z n1 max err 4.0e-12  (tol 1e-07)
+  [PASS] [f = 2/zbar] Eq.(12): n2 = (w_zbar/wbar_z) conj(n1) = e^{2 i alpha} conj(n1), alpha = Arg(Lap n1) max err 1.1e-09  (tol 1e-06)
+  [PASS] [f = 2/zbar] Fig. 2: the axis alpha is parallel to m = n1 + n2                         max err 5.3e-10  (tol 1e-06)
+  [PASS] [f = 2/zbar] Eq.(13): d_z d_zbar n1 / d_z d_zbar conj(n1) = -f/fbar, so the test expression = f max err 2.1e-09  (tol 1e-05)
+  [PASS] [f = 2/zbar] Fig. 2 / Eq.(14): |f|/2 = cos(beta), theta1 = phi + beta, theta2 = phi + pi - beta max err 7.9e-16  (tol 1e-12)
+  [PASS] [f = 2/zbar] Eq.(14): Lap theta1 = -Lap theta2 = Lap beta                              max err 4.2e-10  (tol 1e-05)
+  [PASS] [f = 2/zbar] partners lie on opposite branches: sgn(Lap theta1) = -sgn(Lap theta2)     
+  [PASS] [f = 2/zbar] Eq.(14): n_+ - n_- = 2 n_o = i R / wbar_z                                 max err 4.3e-09  (tol 1e-05)
+
+==============================================================================================================
+5. Examples: Eqs. (15)-(18), Figs. 3-4
+==============================================================================================================
+  [PASS] Eq.(15): n_{1,2} = e^{-i phi}(+-r/4 + i sqrt(1 - r^2/16))                              max err 1.0e-15  (tol 1e-12)
+  [PASS] Eq.(15): s = -4 sin(2phi)/(r sqrt(16-r^2)), b = -4 cos(2phi)/(r sqrt(16-r^2))          max err 1.2e-16  (tol 1e-12)
+  [PASS] f = zbar/2: perpendicular on r = 2 sqrt2 (n1.n2 = 0)                                   max err 5.3e-16  (tol 1e-12)
+  [PASS] f = zbar/2: antiparallel as r -> 4 (n1.n2 -> -1)                                       max err 1.0e-06  (tol 1e-05)
+  [PASS] f = zbar/2: w diverges as 1/r at the origin (r|w| -> 1)                                max err 3.2e-14  (tol 1e-10)
+  [PASS] Eq.(16): n_{1,2} = (1/2) e^{-iy}(+-e^x + i sqrt(4 - e^{2x}))                           max err 7.2e-16  (tol 1e-12)
+  [PASS] Eq.(16): s = Re w and b = Im w as used in Fig. 3(f),(g)                                max err 3.3e-16  (tol 1e-12)
+  [PASS] f = e^{zbar}: |f| = e^x <= 0.14 for x <= -2 (text: "nearly coincide")                  (e^-2 = 0.1353)
+  [PASS] f = e^{zbar}: perpendicular on the line x = ln sqrt2                                   max err 4.9e-16  (tol 1e-12)
+  [PASS] f = cos(zbar)/2: |f|^2 = (cos 2x + cosh 2y)/8                                          max err 4.4e-16  (tol 1e-12)
+  [NOTE] f = cos(zbar)/2: the edge |f| = 2 of the domain is the wavy curve cosh 2y = 32 - cos 2x, with |y| between 2.0634 and 2.0947.  The paper writes "|y| <~ 2.08"; "the strip |y| < 2.06" would be exact.
+  [PASS] f = cos(zbar)/2: the window |y| <= 2 of Fig. 3 lies inside |f| < 2                     (max |f| on the window = 1.8811)
+  [PASS] f = cos(zbar)/2: zeros of f at z = pi/2 + k pi                                         max err 2.1e-16  (tol 1e-15)
+  [PASS] Fig. 3 row 1: |f| < 2 on the drawn disk r < 4                                          
+  [PASS] Fig. 3 row 2: |f| < 2 on the window -4 <= x < ln 2                                     
+  [PASS] Fig. 3 row 3: |f| < 2 on the window |y| <= 2                                           
+  [PASS] Fig. 3 caption: |f| = |n1 - n2| = 2 sin(gamma/2), gamma = angle between n1 and n2      max err 1.1e-16  (tol 1e-12)
+  [PASS] No partner: w_1 = 2 d_z n_1 = (y + i) e^{i theta_1}                                    max err 2.6e-12  (tol 1e-09)
+  [PASS] No partner: R = 1 everywhere                                                           max err 6.2e-10  (tol 1e-06)
+  [PASS] No partner: n_1 is the sigma = -1 root, and the other root is n_alg = e^{i th}(1+y^2-i)/(1+y^2+i) max err 4.1e-10  (tol 1e-06)
+  [PASS] No partner: |n_alg| = 1                                                                max err 3.3e-16  (tol 1e-12)
+  [PASS] Eq.(18): 2 d_z n_alg - w_1 = 2 e^{i th}[(1+y^2+3y) + i(1-y-y^3)]/(1+y^2+i)^2           max err 4.1e-12  (tol 1e-08)
+  [PASS] Fig. 4(e): gray level |n_1 - n_alg| = 2/sqrt((1+y^2)^2 + 1)                            max err 6.7e-16  (tol 1e-12)
+  [PASS] Eq.(18): the two brackets have no common real zero (imaginary bracket at the real roots: [21.562  1.438]) 
+  [PASS] Fig. 4: the residual vanishes nowhere on the window                                    (min |residual| = 0.850)
+
+==============================================================================================================
+6. Classification (Fig. 5)
+==============================================================================================================
+  [PASS] test (ii): uniform w != 0 has 2 w_zbar = 0, so R^2 = -|w|^4 < 0 and no director exists (R^2 = -0.3364)
+
+==============================================================================================================
+7. Structure of the compatibility equations: the 1D example, Eq. (19)
+==============================================================================================================
+  [PASS] s = (a - 2cx)^{-1/2} solves s s'' = 3 s'^2 and s' = c s^3   (relative error)           max err 1.8e-07  (tol 1e-05)
+  [PASS] F1 = d/dx(-s^2/s') - s = 0 on this family   (relative error)                           max err 2.2e-09  (tol 1e-08)
+  [PASS] R > 0 exactly on a/2c - c/2 < x < a/2c                                                 
+  [PASS] sigma = +1: F2 = sigma d/dx(R/s') = sigma (c^2 - a + 2cx)^{-1/2}                       max err 7.7e-09  (tol 1e-06)
+  [PASS] sigma = +1: n = [-(a-2cx)^{1/2} + i sigma (c^2-a+2cx)^{1/2}]/c                         max err 6.0e-16  (tol 1e-12)
+  [PASS] sigma = +1: n turns from -1 to i sigma across the interval (a quarter turn)            max err 1.4e-06  (tol 1e-04)
+  [PASS] sigma = -1: F2 = sigma d/dx(R/s') = sigma (c^2 - a + 2cx)^{-1/2}                       max err 7.7e-09  (tol 1e-06)
+  [PASS] sigma = -1: n = [-(a-2cx)^{1/2} + i sigma (c^2-a+2cx)^{1/2}]/c                         max err 6.0e-16  (tol 1e-12)
+  [PASS] sigma = -1: n turns from -1 to i sigma across the interval (a quarter turn)            max err 1.4e-06  (tol 1e-04)
+  [PASS] simple-pole family s = (d - kappa x)^{-1}: R/s' = mu is constant, so F2 = 0            max err 1.1e-12  (tol 1e-09)
+  [PASS] simple-pole family: |kappa| = (1 - mu^2)^{-1/2}                                        max err 0.0e+00  (tol 1e-12)
+  [PASS] simple-pole family: F1 = d/dx(-1/kappa) - s = -s                                       max err 9.3e-13  (tol 1e-08)
+
+==============================================================================================================
+8. The toy model: Eqs. (20)-(21)
+==============================================================================================================
+  [PASS] y_rec = b_x - s_t - x s reconstructs y                                                 max err 5.9e-11  (tol 1e-06)
+  [PASS] Eq.(20): F1 = b_xx - s_tx - 2s - x s_x                                                 max err 3.7e-13  (tol 1e-06)
+  [PASS] Eq.(20): F2 = b_xt + x b_x - s_tt - 2x s_t - x^2 s - b                                 max err 3.2e-11  (tol 1e-06)
+  [PASS] identity D_x F2 - D_t F1 = 0 for an arbitrary (s, b)                                   max err 1.5e-10  (tol 1e-04)
+  [PASS] [D_x, D_t] = 1, with D_t = d_t + x                                                     max err 7.0e-11  (tol 1e-07)
+  [PASS] independence: b = 0, s = x^{-2} gives F1 = 0 ...                                       max err 0.0e+00  (tol 1e-14)
+  [PASS] ... but F2 = -1 != 0                                                                   
+  [PASS] Eq.(21): principal symbol of (F1, F2) and det = 0                                      max err 0.0e+00  (tol 1e-12)
+
+==============================================================================================================
+9. Principal symbol of the director equations: Eqs. (22)-(25)
+==============================================================================================================
+  [PASS] Eq.(22): coefficients of Lap w and (2d_z)^2 wbar in Phi_+ = B - A are calA and calB    max err 7.2e-16  (tol 1e-12)
+  [PASS] Eq.(25): |calA|^2 = |calB|^2 = 1/(4 R^2), hence det sigma_2 = 0                        max err 4.2e-17  (tol 1e-12)
+  [PASS] Eq.(22): coefficients of Lap w and (2d_z)^2 wbar in Phi_+ = B - A are calA and calB    max err 9.1e-16  (tol 1e-12)
+  [PASS] Eq.(25): |calA|^2 = |calB|^2 = 1/(4 R^2), hence det sigma_2 = 0                        max err 6.9e-18  (tol 1e-12)
+  [PASS] Eq.(22): coefficients of Lap w and (2d_z)^2 wbar in Phi_+ = B - A are calA and calB    max err 1.6e-16  (tol 1e-12)
+  [PASS] Eq.(25): |calA|^2 = |calB|^2 = 1/(4 R^2), hence det sigma_2 = 0                        max err 6.9e-18  (tol 1e-12)
+  [PASS] Eq.(22): coefficients of Lap w and (2d_z)^2 wbar in Phi_+ = B - A are calA and calB    max err 1.7e-16  (tol 1e-12)
+  [PASS] Eq.(25): |calA|^2 = |calB|^2 = 1/(4 R^2), hence det sigma_2 = 0                        max err 1.0e-17  (tol 1e-12)
+  [PASS] text after Eq.(22): delta R = (P0 v + Q0 vbar)/(2 R0)   (relative error; |delta R| ~ 82) max err 1.7e-09  (tol 1e-07)
+  [PASS] change of variables (ds, db) -> (v, vbar) has determinant -2i                          max err 0.0e+00  (tol 1e-14)
+  [PASS] Eq.(24): Lap -> -|zeta|^2, (2d_zbar)^2 -> -zeta^2, (2d_z)^2 -> -zetabar^2 on plane waves max err 5.1e-10  (tol 1e-07)
+
+==============================================================================================================
+10. Constraint propagation: Eq. (26)
+==============================================================================================================
+  [PASS] commutator [D_par, D_perp] phi = -(D_par theta) D_par phi - (D_perp theta) D_perp phi  max err 3.6e-11  (tol 1e-06)
+  [PASS] Eq.(26) for an arbitrary w (F1, F2 of order 1.0), sigma = +1                           max err 5.3e-10  (tol 1e-04)
+  [PASS] Eq.(26) for an arbitrary w (F1, F2 of order 1.1), sigma = -1                           max err 6.4e-10  (tol 1e-04)
+
+==============================================================================================================
+11. Energetics: Eqs. (27)-(30), the three examples, Fig. 6
+==============================================================================================================
+  [PASS] Eq.(27): Ks(s-s0)^2 + Kb(b-b0)^2 = A_el[|w-wref|^2 + lam Re(w-wref)^2]                 max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(29): G = conj(w-wref) + lam(w-wref) = (1+lam)(s-s0) - i(1-lam)(b-b0)               max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(27): Ks(s-s0)^2 + Kb(b-b0)^2 = A_el[|w-wref|^2 + lam Re(w-wref)^2]                 max err 2.2e-16  (tol 1e-12)
+  [PASS] Eq.(29): G = conj(w-wref) + lam(w-wref) = (1+lam)(s-s0) - i(1-lam)(b-b0)               max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(27): Ks(s-s0)^2 + Kb(b-b0)^2 = A_el[|w-wref|^2 + lam Re(w-wref)^2]                 max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(29): G = conj(w-wref) + lam(w-wref) = (1+lam)(s-s0) - i(1-lam)(b-b0)               max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(27): Ks(s-s0)^2 + Kb(b-b0)^2 = A_el[|w-wref|^2 + lam Re(w-wref)^2]                 max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(29): G = conj(w-wref) + lam(w-wref) = (1+lam)(s-s0) - i(1-lam)(b-b0)               max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(27): Ks(s-s0)^2 + Kb(b-b0)^2 = A_el[|w-wref|^2 + lam Re(w-wref)^2]                 max err 8.9e-16  (tol 1e-12)
+  [PASS] Eq.(29): G = conj(w-wref) + lam(w-wref) = (1+lam)(s-s0) - i(1-lam)(b-b0)               max err 0.0e+00  (tol 1e-12)
+  [PASS] Eq.(28), generic case: dE/deps = 4 A_el int Im(n d_z G) eta   (dE = -1.536300)         max err 1.9e-12  (tol 1e-07)
+  [PASS] Eq.(28), generic case: (1/2) d2E/deps2 = int[Ks ds^2 + Kb db^2 + 2A_el Re(n d_z G) eta^2] max err 1.1e-11  (tol 1e-06)
+  [PASS] text before Eq.(28): w changes by 2 d_z[n(i deta - deta^2/2)] up to third order (error ratio ~8 when deta halves) max err 1.0e-04  (tol 5e-01)
+  [PASS] identity int|ds + i db|^2 = int(|grad deta|^2 + |w|^2 deta^2) for deta = 0 on the boundary max err 0.0e+00  (tol 1e-12)
+  [PASS] isotropic moduli, constant w_ref: Im(n d_z G) = -Lap(theta)/2 and 2 Re(n d_z G) = -|w|^2 max err 1.1e-10  (tol 1e-06)
+  [PASS] annulus: Eq.(10) with f = 2/zbar gives n_{1,2} = e^{i phi}(+-1 + i sqrt(r^2-1))/r      max err 7.9e-16  (tol 1e-12)
+  [PASS] annulus: s = 0 and b = 1/sqrt(r^2 - 1) for both partners                               max err 7.9e-12  (tol 1e-09)
+  [PASS] annulus: G = sqrt(r^2-1) - 3/2 - (i/2)(r^2-3) equals conj(w - w_ref) for the reference s0, b0 max err 6.3e-16  (tol 1e-12)
+  [PASS] annulus: n1 d_z G = r^2/(2 sqrt(r^2-1)) (real and positive: n1 is a strict local minimum) max err 1.7e-12  (tol 1e-09)
+  [PASS] annulus: Im(n2 d_z G) = 1 (n2 is not stationary)                                       max err 1.5e-12  (tol 1e-09)
+  [PASS] annulus: natural boundary condition Im(N conj(n1) conj(G)) = 0 holds on r = 1.4142     max err 1.8e-16  (tol 1e-12)
+  [PASS] annulus: ... and fails for n2 on r = 1.4142                                            
+  [PASS] annulus: natural boundary condition Im(N conj(n1) conj(G)) = 0 holds on r = 2.2361     max err 5.3e-16  (tol 1e-12)
+  [PASS] annulus: ... and fails for n2 on r = 2.2361                                            
+  [PASS] annulus: E[n1] = E[n2] = pi (Gauss-Legendre)                                           max err 1.6e-13  (tol 1e-12)
+  [PASS] annulus: E[n1] = E[n2] = pi (scipy adaptive quadrature)                                max err 4.4e-16  (tol 1e-10)
+  [PASS] annulus: dE/deps = 0 for n1                                                            max err 1.9e-12  (tol 1e-08)
+  [PASS] annulus: dE/deps = 4 int eta dA = 18 pi for n2                                         max err 5.7e-12  (tol 1e-08)
+  [PASS] annulus: int eta dA = 9 pi/2                                                           max err 3.8e-13  (tol 1e-12)
+  [PASS] annulus: E[theta2 + eps eta] < pi for small eps < 0                                    (E(-0.01) = 2.6192)
+  [PASS] annulus: second variation of n1 matches Eq.(28)                                        max err 1.7e-11  (tol 1e-05)
+  [PASS] annulus: second variation of n2 matches Eq.(28)                                        max err 8.7e-12  (tol 1e-05)
+  [PASS] annulus: coercivity (1/2) d2E[n1] >= min(Ks,Kb) int |grad eta|^2                       (463.02 >= 395.84)
+  [PASS] square (lambda = 0): d_z G = 2 conj(n1)/sqrt(4 - e^{2x})                               max err 1.8e-10  (tol 1e-09)
+  [PASS] square (lambda = 0): Im(n1 d_z G) = 0 and Im(n2 d_z G) = e^x                           max err 2.1e-10  (tol 1e-09)
+  [PASS] square (lambda = 0): E[n1] = E[n2] = int|G|^2 dA (Gauss-Legendre vs scipy)             max err 6.7e-16  (tol 1e-10)
+  [NOTE] square (lambda = 0): E0 = 0.821281.  The energy document (and the plot title in Ex_1_2.nb) says "E0 ~ 0.825"; the correct value is 0.8213.  The paper does not quote this number.
+  [PASS] square (lambda = 0): dE/deps for n2 = 16 cosh(1/2)/(1 + pi^2), and 0 for n1            max err 2.2e-09  (tol 1e-06)
+  [PASS] Ks = 3, Kb = 1 gives lambda = 1/2 and A_el = 2                                         
+  [PASS] [h = 0] w_ref = w - (conj h - lam h)/(1 - lam^2) makes the stress G = h exactly        max err 0.0e+00  (tol 1e-13)
+  [PASS] [h = 0] E[n1] = E[n2] = A_el int(|h|^2 - lam Re h^2)/(1 - lam^2)                       max err 1.7e-31  (tol 1e-12)
+  [PASS] [h = 0] n1 is stationary (slope -8e-17) with positive curvature (E'' = 21.015)         
+  [PASS] [h = 0] n2 is stationary (slope -1e-16) with positive curvature (E'' = 21.412)         
+  [PASS] [h = e^{zbar}/2] w_ref = w - (conj h - lam h)/(1 - lam^2) makes the stress G = h exactly max err 3.5e-16  (tol 1e-13)
+  [PASS] [h = e^{zbar}/2] E[n1] = E[n2] = A_el int(|h|^2 - lam Re h^2)/(1 - lam^2)              max err 1.1e-16  (tol 1e-12)
+  [PASS] [h = e^{zbar}/2] n1 is stationary (slope 5e-13) with positive curvature (E'' = 21.015) 
+  [PASS] [h = e^{zbar}/2] n2 is stationary (slope -7e-13) with positive curvature (E'' = 21.412) 
+  [PASS] [h = e^{zbar}/2] E = sinh(1)(2/3 - sin(2)/6) = 0.605366                                max err 4.4e-16  (tol 1e-12)
+  [PASS] [lambda = 1, Kb = 0, s0 = 0] annulus pair: E[n1] = E[n2] = 0                           max err 1.9e-31  (tol 1e-13)
+
+==============================================================================================================
+12. The drawn integral curves are tangent to the directors (Figs. 3, 4, 6)
+==============================================================================================================
+  [PASS] Fig.3 row 1, n1 :  25 curves, all along +n; max distance from the exact integral curve = 0.0042 line widths 
+  [PASS] Fig.3 row 1, n2 :  24 curves, all along +n; max distance from the exact integral curve = 0.0349 line widths 
+  [PASS] Fig.3 row 2, n1 :  41 curves, all along +n; max distance from the exact integral curve = 0.0067 line widths 
+  [PASS] Fig.3 row 2, n2 :  41 curves, all along +n; max distance from the exact integral curve = 0.0118 line widths 
+  [PASS] Fig.3 row 3, n1 :  25 curves, all along +n; max distance from the exact integral curve = 0.0002 line widths 
+  [PASS] Fig.3 row 3, n2 :  26 curves, all along +n; max distance from the exact integral curve = 0.0002 line widths 
+  [PASS] Fig.4, n1       :  29 curves, all along +n; max distance from the exact integral curve = 0.0000 line widths 
+  [PASS] Fig.4, n_alg    :  32 curves, all along +n; max distance from the exact integral curve = 0.0002 line widths 
+  [PASS] Fig.6(a), n1    :  17 curves, all along +n; max distance from the exact integral curve = 0.0000 line widths 
+  [PASS] Fig.6(a), n2    :  17 curves, all along +n; max distance from the exact integral curve = 0.0000 line widths 
+
+==============================================================================================================
+SUMMARY: 261 tests, 261 passed, 0 failed

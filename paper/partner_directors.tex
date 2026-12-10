@@ -1,0 +1,375 @@
+% Partner director fields: counting planar textures with prescribed splay and bend
+% Based on: Y. Cohen, "Compatibility Analysis of a Planar Director Field (K = 0)" (17 Nov 2026)
+% Compile with pdflatex (twice).
+% Note: written with the standard article class in a two-column APS-like layout.
+%       To submit with revtex4-2, replace the preamble and title block; the body is unchanged.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[letterpaper,top=0.62in,bottom=0.62in,left=0.70in,right=0.70in,columnsep=0.24in]{geometry}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\graphicspath{{./}{../figures/}}   % figures next to this file, or in ../figures (GitHub layout)
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelsep=period,justification=justified,singlelinecheck=false,skip=4pt]{caption}
+\captionsetup[figure]{name=FIG.}
+\captionsetup[table]{name=TABLE,position=top,skip=3pt}
+\renewcommand{\thetable}{\Roman{table}}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{1.0em}
+\setlength{\parskip}{0pt}
+\renewcommand{\dbltopfraction}{0.92}  % allow the tall two-column Fig. 2 at the top of a page
+\renewcommand{\topfraction}{0.9}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}% draft layout only
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\makeatletter  % slightly tighter space around displayed equations (draft layout only)
+\g@addto@macro\normalsize{\setlength\abovedisplayskip{6pt plus 2pt minus 2pt}\setlength\belowdisplayskip{6pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{1pt plus 2pt}\setlength\belowdisplayshortskip{4pt plus 2pt minus 2pt}}
+\makeatother
+\renewcommand{\refname}{\normalsize References}
+\newcommand{\runin}[1]{\textbf{\textit{#1}}.---}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\nh}{\hat n}
+\newcommand{\nperp}{\hat n^{\perp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+
+\begin{document}
+
+\twocolumn[
+\begin{center}
+{\large\bfseries Partner director fields: counting planar textures with prescribed splay and bend\par}
+\vspace{7pt}
+{\normalsize Yarden Cohen\par}
+% \textit{Affiliation}\par
+\vspace{2pt}
+{\small (Dated: December 9, 2026)\par}
+\vspace{7pt}
+\begin{minipage}{0.92\textwidth}
+\small\setlength{\parindent}{1em}\indent
+The splay $s$ and bend $b$ of a planar director field must satisfy a compatibility condition. Combining them into the complex curvature $w=s+ib=2\partial_z n$, we show that compatibility and the unit length of $n$ fix the director pointwise up to a sign, which labels two recovery branches by the sign of the Laplacian of the director angle; eliminating it yields a closed equation for $w$ alone. Two distinct directors share $w$ if and only if their difference is anti-holomorphic. We call such directors partners, construct partner pairs explicitly, give a test for whether a director has a partner, show that partners occupy opposite branches, and classify curvature fields by the number of directors they admit: zero, one, two, or infinitely many. The two real components of the compatibility equation are independent, yet they have a degenerate principal symbol and are coupled by a constraint-propagation identity. Finally, partners have equal elastic energies, but at most one of them is stationary unless the elastic stress is anti-holomorphic, in which case both are local minima and can form a degenerate ground state.
+\end{minipage}
+\end{center}
+\vspace{9pt}
+]
+
+Orientational order in liquid crystals and other anisotropic soft materials is described by a unit director field~\cite{Kamien2002}. In two dimensions the distortion of a director $\nh=(\cos\theta,\sin\theta)$ is captured by its splay $s=\nabla\cdot\nh$ and its signed bend $b=\nabla^{\perp}\cdot\nh$, where $\nabla^{\perp}=(-\partial_y,\partial_x)$. These fields are not independent: they describe a director in the plane only if~\cite{NivEfrati2018,PollardAlexander2021}
+\begin{equation}
+b^2+s^2+\nh\cdot\nabla s-\nperp\cdot\nabla b=0,
+\label{eq:NE}
+\end{equation}
+with $\nperp=(-\sin\theta,\cos\theta)$. Such compatibility conditions underlie geometric frustration~\cite{NivEfrati2018,MeiriEfrati2021} and the inverse design of director fields~\cite{Griniasty2019}, and have three-dimensional counterparts~\cite{Virga2019,daSilva2023,PollardAlexander2021}.
+
+Given $s$ and $b$, the director can be reconstructed algebraically up to a sign, the branch being selected as the one that reproduces $s$ and $b$~\cite{NivEfrati2018,PollardAlexander2021}. Here we ask when a director exists, whether two directors can share the same splay and bend, and how the two branches are related to them. We show that both branches are realized exactly for \emph{partner} directors---distinct directors with identical splay and bend---whose difference is anti-holomorphic, and we count the directors generating a prescribed curvature field.
+
+\runin{Complex formulation}With $z=x+iy$, $2\partial_z=\partial_x-i\partial_y$, and $2\partial_{\bar z}=\partial_x+i\partial_y$ (so that $2\partial_z2\partial_{\bar z}=\Delta$; subscripts denote these derivatives), a planar vector $\mathbf F$ represented by $f=F_x+iF_y$ obeys $2f_z=\nabla\cdot\mathbf F+i\nabla^\perp\cdot\mathbf F$. Writing the director as the unit complex field $n=e^{i\theta}$~\cite{Alama2014}, we obtain the complex curvature
+\begin{equation}
+w\equiv s+ib=2\partial_z n,\qquad s=\nperp\cdot\nabla\theta,\quad b=\nh\cdot\nabla\theta .
+\label{eq:w}
+\end{equation}
+Throughout, $n$ is an oriented unit field, so that $s$ and $b$ are signed. Since $2w_{\bar z}=(s_x-b_y)+i(s_y+b_x)$, one has $\Re(\bar n\,2w_{\bar z})=\nh\cdot\nabla s-\nperp\cdot\nabla b$, and Eq.~\eqref{eq:NE} takes the compact form
+\begin{equation}
+|w|^2+\Re\big(\bar n\,2w_{\bar z}\big)=0 .
+\label{eq:compat}
+\end{equation}
+Equation~\eqref{eq:compat} also follows from $\Delta|n|^2=2\partial_z2\partial_{\bar z}(n\bar n)=0$, or from the integrability of $\nabla\theta$; it uses only that $|n|$ is constant.
+
+\runin{Algebraic recovery and two branches}For $n=e^{i\theta}$, $2w_{\bar z}=\Delta n=n(-|\nabla\theta|^2+i\Delta\theta)$ and $|\nabla\theta|^2=|w|^2$. Hence
+\begin{equation}
+\bar n\,2w_{\bar z}=-|w|^2+i\Delta\theta .
+\label{eq:nbarW}
+\end{equation}
+The real part of Eq.~\eqref{eq:nbarW} is Eq.~\eqref{eq:compat}, and its modulus gives
+\begin{equation}
+R\equiv\sqrt{|2w_{\bar z}|^2-|w|^4}=|\Delta\theta| .
+\label{eq:R}
+\end{equation}
+Since $\overline{2w_{\bar z}}=2\bar w_z$, wherever $\bar w_z\neq0$ the director is fixed pointwise by $w$ up to a single sign,
+\begin{equation}
+n_\sigma=n_e+\sigma n_o,\quad n_e=-\frac{|w|^2}{2\bar w_z},\quad n_o=\frac{iR}{2\bar w_z},\quad \sigma=-\operatorname{sgn}\Delta\theta .
+\label{eq:recovery}
+\end{equation}
+Equation~\eqref{eq:recovery} is the complex form of the two-branch reconstruction formula of Ref.~\cite{NivEfrati2018} and of Sec.~1 of Ref.~\cite{PollardAlexander2021}: $2w_{\bar z}$ represents the vector $\nabla s+J\nabla b$, with $J$ the rotation by $\pi/2$, and the reality of $R$ is the necessary condition $|\nabla s+J\nabla b|\ge s^2+b^2$ of Ref.~\cite{PollardAlexander2021}. We write $n_\pm$ for $\sigma=\pm1$. On every connected region where $R>0$ continuity fixes $\sigma$, whereas the two branches meet where $R=\Delta\theta=0$, with common value $n_e$; if $R\equiv0$ on a disk, $\theta$ is harmonic there and is fixed by its boundary values. The branch can therefore switch only across curves where $R=0$, as illustrated in Fig.~\ref{fig:branch} for $\theta=\cos x+\sin y$, for which $\Delta\theta=-\theta$. We verified Eq.~\eqref{eq:compat} and the rule $\sigma=-\operatorname{sgn}\Delta\theta$ symbolically and numerically on several test textures, summarized in Table~\ref{tab:examples}~\cite{CohenCode}.
+
+\begin{table}[b]
+\caption{Test textures $n=e^{i\theta}$ and their physical branch $\sigma=-\operatorname{sgn}\Delta\theta$, which switches only across the curves $R=|\Delta\theta|=0$; here $\rho^2=x^2+(y-\frac12)^2$, and the third texture is shown in Fig.~\ref{fig:branch}. For all four the residual of Eq.~\eqref{eq:compat} is below $3\times10^{-12}$ on a $201\times201$ grid~\cite{CohenCode}.}
+\label{tab:examples}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\theta(x,y)$ & $\Delta\theta$ & branch $\sigma$\\
+\midrule
+$x+y$ & $0$ & $R\equiv0$: coalesced, $n=n_e$\\
+$1+x^3+5y+2x^2y$ & $6x+4y$ & $-\operatorname{sgn}(3x+2y)$\\
+$\cos x+\sin y$ & $-\cos x-\sin y$ & $\operatorname{sgn}(\cos x+\sin y)$\\
+$e^{-\rho^2/5}$ & $\frac45\big(\frac{\rho^2}{5}-1\big)e^{-\rho^2/5}$ & $+1$ for $\rho^2<5$, $-1$ for $\rho^2>5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\begin{minipage}[c]{0.44\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{fig_branch.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\columnwidth}
+\caption{Recovery branches for $\theta=\cos x+\sin y$: $\sigma=-\operatorname{sgn}\Delta\theta$ is constant on each region where $R>0$ (blue, $\sigma=+1$; orange, $\sigma=-1$) and switches across the curves $R=0$ (black). Arrows show $n$.}
+\label{fig:branch}
+\end{minipage}
+\end{figure}
+
+The pointwise roots~\eqref{eq:recovery} are not automatically physical: a candidate must also satisfy $2\partial_z n_\sigma=w$. For example, $n=e^{iz\bar z}$ gives $w=2i\bar z e^{iz\bar z}$ and $R=4$. The second root, $[(z\bar z-i)/(z\bar z+i)]\,e^{iz\bar z}$, has unit modulus, but its curvature differs from $w$ by $4\bar z e^{iz\bar z}(z\bar z+2i)/(z\bar z+i)^2$, which is nonzero for $z\neq0$. Defining
+\begin{equation}
+A(w)\equiv w-2\partial_z n_e=w+\partial_z\!\left(\frac{|w|^2}{\bar w_z}\right),\quad
+B(w)\equiv 2\partial_z n_o=i\,\partial_z\!\left(\frac{R}{\bar w_z}\right),
+\label{eq:AB}
+\end{equation}
+the branch $\sigma$ is physical if and only if $A(w)=\sigma B(w)$. Squaring eliminates the sign and yields the branch-independent condition
+\begin{equation}
+A^2(w)=B^2(w).
+\label{eq:A2B2}
+\end{equation}
+Explicitly, $A=2w+\bar w(2w_z)/(2\bar w_z)-|w|^2(2\partial_z)^2\bar w/(2\bar w_z)^2$ is rational in $w$, $\bar w$ and their derivatives, whereas
+\begin{equation}
+B=\frac{i}{2R}\bigg[\Delta w-2|w|^2w-\frac{2|w|^2\bar w\,(2w_z)}{2\bar w_z}-\frac{|2w_{\bar z}|^2-2|w|^4}{(2\bar w_z)^2}\,(2\partial_z)^2\bar w\bigg].
+\label{eq:Bexp}
+\end{equation}
+Because $B^2$ depends on $R$ only through $R^2$, Eq.~\eqref{eq:A2B2} is a closed second-order equation for $w$ alone~\cite{CohenCode}.
+
+\begin{figure}[t]
+\begin{minipage}[c]{0.47\columnwidth}
+\centering
+\begin{tikzpicture}[scale=1.22,>={Stealth[length=4.5pt,width=3.5pt]}]
+\def\tA{40}\def\tB{120}\def\ph{-10}\def\ax{80}
+\draw[gray!25,thin] (-1.12,0)--(1.12,0);
+\draw[gray!25,thin] (0,-1.05)--(0,1.12);
+\draw[gray!70] (0,0) circle (1);
+\draw[densely dotted,thick,black!75] (\ax+180:0.95)--(\ax:1.18) node[above,font=\scriptsize]{axis $\alpha$};
+\draw[gray!70,thin] (0,0)--(\ph:0.62);
+\draw[black!80] (\ph:0.34) arc (\ph:\tA:0.34);
+\node[font=\scriptsize] at ({(\ph+\tA)/2}:0.47) {$\beta$};
+\draw[->,thick,teal!60!black] (0,0)--(\ax:{cos(40)});
+\node[font=\scriptsize,teal!50!black] at (\ax-24:0.50) {$\tfrac{m}{2}$};
+\draw[->,very thick,blue!70!black] (0,0)--(\tA:1) node[right,font=\small]{$n_1$};
+\draw[->,very thick,red!75!black] (0,0)--(\tB:1) node[left,font=\small]{$n_2$};
+\draw[->,thick,dashed,violet] (\tB:1)--(\tA:1);
+\node[font=\small,violet] at ($(\tB:1)!0.72!(\tA:1)+(0,0.14)$) {$f$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\columnwidth}
+\caption{Geometry of a partner pair. The directors $n_1$ and $n_2$ are the endpoints of the chord $f=n_1-n_2$ of the unit circle, their mean $m/2$ is perpendicular to $f$, and $|f|/2=\cos\beta$. The partner $n_2$ is the mirror image of $n_1$ about the axis $\alpha=\operatorname{Arg}\Delta n_1$ (dotted), which is parallel to $m$.}
+\label{fig:pair}
+\end{minipage}
+\end{figure}
+
+\runin{Partner directors}Suppose two unit fields $n_1\neq n_2$ have the same curvature $w$ on a connected domain. Subtracting $2\partial_z n_1=2\partial_z n_2$ shows that $f\equiv n_1-n_2$ obeys $\partial_z f=0$: the difference of two directors with identical splay and bend is anti-holomorphic. Conversely, let $f(\bar z)$ be anti-holomorphic with $0<|f|<2$. Writing $m=n_1+n_2$, the conditions $|n_1|=|n_2|=1$ become $|m\pm f|^2=4$, i.e., $|m|^2+|f|^2=4$ and $\Re(\bar m f)=0$, so that $m=\pm i(f/|f|)\sqrt{4-|f|^2}$: $n_1$ and $n_2$ are the endpoints of a chord $f$ of the unit circle with $m\perp f$ [Fig.~\ref{fig:pair}]. Fixing the sign of $m$,
+\begin{equation}
+n_{1,2}=\frac{f}{|f|}\left(\pm\frac{|f|}{2}+i\sqrt{1-\frac{|f|^2}{4}}\right),
+\label{eq:partners}
+\end{equation}
+which satisfy $n_1-n_2=f$ and $n_2=-(f/\bar f)\,\bar n_1$. Since $\partial_z f=0$, both generate the same curvature,
+\begin{equation}
+w=-\frac{2i\,f^2\,\partial_z\bar f}{|f|^3\sqrt{4-|f|^2}} .
+\label{eq:wpartner}
+\end{equation}
+Every anti-holomorphic $f$ with $0<|f|<2$ thus generates a partner pair. The two directors approach each other as $|f|\to0$ and become antiparallel ($m=0$) as $|f|\to2$. At a zero of $f$, however, the direction $f/|f|$ in Eq.~\eqref{eq:partners} is undefined: both directors tend to $if/|f|$, which points in every direction around the zero, so the pair is singular there and $w$ diverges. Since a nonconstant anti-holomorphic function cannot remain bounded on the whole plane, partner pairs cannot extend over all of $\mathbb C$: they live on domains where $|f|<2$, and they are smooth only away from the zeros of $f$ [Fig.~\ref{fig:examples}].
+
+\runin{Testing a prescribed director}Given $n_1$, does a partner exist? Both directors must satisfy Eq.~\eqref{eq:compat} with the same $w$. Subtracting the two conditions and using $\bar n_j=1/n_j$ gives $(n_1-n_2)(w_{\bar z}-\bar w_z\,n_1n_2)=0$. A distinct partner must therefore be
+\begin{equation}
+n_2=\frac{w_{\bar z}}{\bar w_z}\,\bar n_1=e^{2i\alpha}\,\bar n_1,\qquad \alpha=\operatorname{Arg}\Delta n_1 ,
+\label{eq:reflect}
+\end{equation}
+i.e., $\theta_2=2\alpha-\theta_1$: the candidate is the mirror image of $n_1$ about the axis of $\Delta n_1$ [Fig.~\ref{fig:pair}]. It has unit length by construction, and it is a genuine partner if and only if $n_1-n_2$ is anti-holomorphic,
+\begin{equation}
+\partial_z\!\left(n_1-\frac{\partial_z\partial_{\bar z}n_1}{\partial_z\partial_{\bar z}\bar n_1}\,\bar n_1\right)=0,
+\label{eq:test}
+\end{equation}
+a condition on $n_1$ alone. For a pair constructed from Eq.~\eqref{eq:partners}, a direct calculation gives $\partial_z\partial_{\bar z}n_1/\partial_z\partial_{\bar z}\bar n_1=-f/\bar f$, so the expression in parentheses reduces exactly to $f$ and the test is passed.
+
+\runin{Partners occupy opposite branches}Write $f=|f|e^{i\phi}$ and $\cos\beta=|f|/2$ with $\beta\in(0,\pi/2)$, so that $\theta_1=\phi+\beta$ and $\theta_2=\phi+\pi-\beta$. Since $\log\bar f=\log|f|-i\phi$ is holomorphic, $\phi$ is harmonic, and therefore
+\begin{equation}
+\Delta\theta_1=-\Delta\theta_2=\Delta\beta,\qquad n_{+}-n_{-}=2n_o=\frac{iR}{\bar w_z} .
+\label{eq:opposite}
+\end{equation}
+By Eq.~\eqref{eq:recovery} the members of a partner pair always lie on opposite recovery branches, and both branches are physical. The sign ambiguity of the reconstruction is thus genuine precisely for partner fields.
+
+\begin{figure*}[t]
+\centering
+\includegraphics{fig_partners.pdf}
+\caption{Partner pairs, one generator $f$ per row: splay and bend, the directors $n_1$ (blue) and $n_2$ (red), and their integral curves (streamlines), i.e., curves everywhere tangent to the director, over the gray level $|f|=|n_1-n_2|=2\sin(\gamma/2)$, with $\gamma$ the angle between them. The directors differ, yet their splay and bend coincide. All windows lie inside the domain $|f|<2$ of the pair: the disk $|z|<4$ (circle) for $f=\bar z/2$, Eq.~\eqref{eq:linex}; $x<\ln 2$ for $f=e^{\bar z}$, Eq.~\eqref{eq:expex}; and $|y|\le2$ for $f=\frac12\cos\bar z$, Eq.~\eqref{eq:cosex}. Dots mark the zeros of $f$, where the pair is singular; $e^{\bar z}$ has none. Color scales are common to all rows.}
+\label{fig:examples}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics{fig_nopartner.pdf}
+\caption{A director without a partner. The texture $\theta_1=x+y^2/2$ [(c), blue] and its only candidate partner, the second pointwise root $n_{\rm alg}$ of Eq.~\eqref{eq:recovery} [(d), red], shown together in (e) over the gray level $|n_1-n_{\rm alg}|$. Although $|n_{\rm alg}|=1$, its splay (b) differs from the prescribed one (a), and the residual~\eqref{eq:spurious} vanishes nowhere. Hence $n_1$ has no partner.}
+\label{fig:nopartner}
+\end{figure*}
+
+\runin{Examples}The simplest generator is $f=\bar z/2$. In polar coordinates $z=re^{i\varphi}$, $|f|=r/2$, and it gives a partner pair on the disk $r<4$,
+\begin{equation}
+n_{1,2}=e^{-i\varphi}\Big(\!\pm\frac r4+i\sqrt{1-\frac{r^2}{16}}\Big),\quad
+w=-\frac{4i\,e^{-2i\varphi}}{r\sqrt{16-r^2}} ,
+\label{eq:linex}
+\end{equation}
+so the two textures share $s=-4\sin2\varphi/(r\sqrt{16-r^2})$ and $b=-4\cos2\varphi/(r\sqrt{16-r^2})$ [Figs.~\ref{fig:examples}(a)--\ref{fig:examples}(e)]. They are perpendicular on the circle $r=2\sqrt2$, where $|f|=\sqrt2$, and antiparallel on the boundary $r=4$; at the origin, where $f=0$, the pair is singular and $w$ diverges as $1/r$. Generators thus fall into two cases: if $f$ vanishes in the domain, the pair has singular points there, whereas if $f$ has no zeros the pair is smooth throughout. The function $f=e^{\bar z}$, which never vanishes, is of the second kind. With $|f|=e^x$, it generates a smooth partner pair on the half-plane $x<\ln 2$,
+\begin{equation}
+n_{1,2}=\tfrac12 e^{-iy}\Big(\!\pm e^{x}+i\sqrt{4-e^{2x}}\Big),\quad
+w=-\frac{2i\,e^{-iy}}{\sqrt{4-e^{2x}}} ,
+\label{eq:expex}
+\end{equation}
+so the two textures share $s=-2\sin y/\sqrt{4-e^{2x}}$ and $b=-2\cos y/\sqrt{4-e^{2x}}$ [Figs.~\ref{fig:examples}(f)--\ref{fig:examples}(j)]. Their integral curves nearly coincide for $x\lesssim-2$, where $|f|\lesssim0.14$, cross at right angles on the line $x=\ln\sqrt2$, and become antiparallel as $x\to\ln 2$, where $w$ diverges. Likewise, $f=\tfrac12\cos\bar z$, with $|f|^2=(\cos 2x+\cosh 2y)/8$, gives by Eq.~\eqref{eq:wpartner} the common curvature
+\begin{equation}
+w=\frac{i\cos^2\bar z\,\sin z}{4\,|f|^3\sqrt{4-|f|^2}}
+\label{eq:cosex}
+\end{equation}
+on the strip $|y|\lesssim2.08$ where $|f|<2$; the pair is singular at the zeros $z=\pi/2+k\pi$ of $f$ [Figs.~\ref{fig:examples}(k)--\ref{fig:examples}(o)]. In contrast, the texture $\theta_1=x+y^2/2$ has $w_1=(y+i)e^{i\theta_1}$ and $R\equiv1$, so its two pointwise roots are distinct everywhere. The second root, $n_{\rm alg}=e^{i\theta_1}(1+y^2-i)/(1+y^2+i)$, has unit length, yet
+\begin{equation}
+2\partial_z n_{\rm alg}-w_1=\frac{2e^{i\theta_1}\big[(1+y^2+3y)+i(1-y-y^3)\big]}{(1+y^2+i)^2},
+\label{eq:spurious}
+\end{equation}
+whose two brackets have no common real zero (Fig.~\ref{fig:nopartner}). Hence $n_1$ has no partner: it is the unique director generating $w_1$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4pt,width=3pt]},
+  dec/.style={draw,rounded corners=2pt,fill=gray!7,align=center,minimum width=3.3cm,inner sep=1.5pt,minimum height=0.54cm},
+  res/.style={draw,rounded corners=2pt,align=center,minimum width=3.15cm,inner sep=1.5pt,minimum height=0.54cm},
+  lab/.style={font=\scriptsize\itshape,inner sep=1.5pt}]
+\node[dec] (d0) {(i) prescribed $w(z,\bar z)$:\\ is $w\equiv0$?};
+\node[res,fill=violet!8,draw=violet!60!black,right=0.5cm of d0] (oI) {$\bm\infty$: every constant\\ $n=e^{i\theta_0}$};
+\node[dec,below=0.16cm of d0] (d1) {(ii) $R^2\ge0$ and\\ $A^2(w)=B^2(w)$?};
+\node[res,fill=red!8,draw=red!60!black,right=0.5cm of d1] (o0) {\textbf{0}: no director\\ {\scriptsize e.g., uniform $w\neq0$}};
+\node[dec,below=0.16cm of d1] (d2) {(iii) $B(w)=0$, i.e., $iR/\bar w_z$\\ anti-holomorphic?};
+\node[res,fill=blue!7,draw=blue!60!black,right=0.5cm of d2] (o1) {\textbf{1}: $n=n_e+(A/B)\,n_o$\\ {\scriptsize e.g., $\theta=x+y^2/2$}};
+\node[dec,below=0.16cm of d2] (d3) {(iv) is $R\equiv0$?};
+\node[res,fill=blue!7,draw=blue!60!black,right=0.5cm of d3] (o1h) {\textbf{1}: $n=n_e$, $\Delta\theta=0$\\ {\scriptsize e.g., $\theta=x+y$}};
+\node[res,fill=green!8,draw=green!45!black,below=0.16cm of d3] (o2) {\textbf{2}: partners $n_\pm=n_e\pm n_o$\\ {\scriptsize e.g., $f=\bar z/2$, $e^{\bar z}$, $\tfrac12\cos\bar z$}};
+\draw[->] (d0)--node[lab,above]{yes}(oI);
+\draw[->] (d0)--node[lab,right]{no}(d1);
+\draw[->] (d1)--node[lab,above]{no}(o0);
+\draw[->] (d1)--node[lab,right]{yes}(d2);
+\draw[->] (d2)--node[lab,above]{no}(o1);
+\draw[->] (d2)--node[lab,right]{yes}(d3);
+\draw[->] (d3)--node[lab,above]{yes}(o1h);
+\draw[->] (d3)--node[lab,right]{no, $R>0$}(o2);
+\end{tikzpicture}
+\caption{Counting the unit directors that generate a prescribed curvature field $w=s+ib$. The tests (i)--(iv), applied from top to bottom, are explained in the text; each outcome gives the director(s), with $n_e$ and $n_o$ from Eq.~\eqref{eq:recovery}, and an example from this work.}
+\label{fig:flow}
+\end{figure}
+
+\runin{Classification}Figure~\ref{fig:flow} organizes these results into a decision procedure that counts the unit directors generating a prescribed $w$, assuming $\bar w_z\neq0$ wherever the roots~\eqref{eq:recovery} are used. (i)~\emph{Triviality}: if $w\equiv0$, then $2\partial_z n=0$, and since a unit anti-holomorphic field is constant (open-mapping theorem), the solutions are exactly the constant directors $e^{i\theta_0}$. (ii)~\emph{Existence}: a director requires $R^2\ge0$ and Eq.~\eqref{eq:A2B2}; if either fails there is none. The simplest instance is uniform nonzero splay and bend, for which $2w_{\bar z}=0$ and $R^2=-|w|^4<0$, recovering the classical result that no planar director has constant nonzero $s$ and $b$~\cite{NivEfrati2018}. A compatible $w\not\equiv0$ then admits at most the two roots~\eqref{eq:recovery}. (iii)~\emph{Partner test}: since $n_+-n_-=iR/\bar w_z$, both roots are solutions only if this difference is anti-holomorphic, i.e., $B(w)=0$, which by Eq.~\eqref{eq:A2B2} forces $A(w)=0$ as well. If $B\neq0$, exactly one branch obeys $A=\sigma B$, and the unique director is $n=n_e+[A(w)/B(w)]\,n_o$, as for $\theta=x+y^2/2$; the ratio $A/B=\pm1$ is constant on each connected region where $R>0$ and can change only across curves where $R=0$. (iv)~\emph{Degeneracy}: if $B=0$ and $R\equiv0$, the two roots coalesce into the single director $n=n_e$ (with $A=0$) and $\theta$ is harmonic, as for $\theta=x+y$; if instead $R>0$, the distinct roots $n_\pm=n_e\pm n_o$ are both solutions and form a partner pair, as for $f=e^{\bar z}$.
+
+\runin{Structure of the compatibility equations}On a regular region the physical branch is fixed, and compatibility is the complex equation $\Phi_\sigma\equiv2\partial_z n_\sigma-w=0$, i.e., two real second-order equations $F_1\equiv\Re\Phi_\sigma=0$ and $F_2\equiv\Im\Phi_\sigma=0$ for the two unknowns $s$ and $b$. Two equations for two unknowns would seem to fix $(s,b)$ up to boundary data, yet every smooth $\theta$ yields a compatible pair. Neither equation, however, follows from the other. For the real one-dimensional ansatz $w=s(x)$ one has $2w_{\bar z}=s'$, $R=(s'^2-s^4)^{1/2}$, and $n_\sigma=(-s^2+i\sigma R)/s'$; since $2\partial_z$ acts as $d/dx$,
+\begin{equation}
+F_1=\frac{d}{dx}\Big(\!-\frac{s^2}{s'}\Big)-s,\qquad F_2=\sigma\,\frac{d}{dx}\Big(\frac{R}{s'}\Big).
+\label{eq:F1F2}
+\end{equation}
+The real equation $F_1=0$ gives $ss''=3s'^2$, hence $s'=cs^3$ and $s=(a-2cx)^{-1/2}$, with $R>0$ for $a/2c-c/2<x<a/2c$ ($c>0$). On this family $R/s'=(c^2-a+2cx)^{1/2}/c$, so $F_2=\sigma(c^2-a+2cx)^{-1/2}\neq0$: the recovered director $n=[-(a-2cx)^{1/2}+i\sigma(c^2-a+2cx)^{1/2}]/c$, which turns by a quarter turn across the interval, generates bend although $b=0$ was prescribed. Conversely, $F_2=0$ gives $R/s'=\mu$ constant, hence $(1-\mu^2)s'^2=s^4$, i.e., $s'=\kappa s^2$ with $|\kappa|=(1-\mu^2)^{-1/2}\ge1$ and $s=(d-\kappa x)^{-1}$, for which $F_1=\frac{d}{dx}(-1/\kappa)-s=-s\neq0$. The square-root family solves only $F_1=0$ and the simple-pole family only $F_2=0$: each equation is violated on the solutions of the other, so no nonconstant real $w=s(x)$ satisfies both, and neither equation implies the other.
+
+\runin{A toy model}How the two equations are nevertheless coupled is transparent in a linear model: a string $y(x,t)$ without tension, with unit damping and springs of linearly graded stiffness, described by its slope $s=\partial_xy$ and by the force density $b=(\partial_t+x)y$ that sustains its motion. Commuting mixed derivatives reconstructs the displacement algebraically, $y_{\rm rec}=b_x-s_t-xs$, and substituting it back gives two second-order equations,
+\begin{align}
+F_1&\equiv b_{xx}-s_{tx}-2s-xs_x=0,\nonumber\\
+F_2&\equiv b_{xt}+xb_x-s_{tt}-2xs_t-x^2s-b=0 .
+\label{eq:toy}
+\end{align}
+They are independent ($b=0$, $s\propto x^{-2}$ solves only $F_1=0$), yet their principal symbol, obtained from the second-order terms by $\partial_j\mapsto i\xi_j$, is degenerate,
+\begin{equation}
+\sigma(\xi)=-\begin{pmatrix}-\xi_x\xi_t&\xi_x^2\\-\xi_t^2&\xi_x\xi_t\end{pmatrix},\qquad \det\sigma=-\xi_x^2\xi_t^2+\xi_x^2\xi_t^2=0 .
+\label{eq:toysymbol}
+\end{equation} The reason is a commutator: with $D_x=\partial_x$ and $D_t=\partial_t+x$, one has $s=D_xy$, $b=D_ty$, and $[D_x,D_t]=1$, and applying this identity to $y_{\rm rec}$ gives $D_xF_2-D_tF_1=0$. Hence if $F_1=0$ in the bulk, $\partial_xF_2=0$ and $F_2$ vanishes everywhere once it vanishes on a single line $x=x_0$; conversely, $F_2=0$ gives $(\partial_t+x)F_1=0$, so $F_1=F_0(x)e^{-xt}$ vanishes once it vanishes on $t=t_0$.
+
+\runin{Principal symbol of the director equations}The director equations are nonlinear, so their principal symbol---which decides whether the system is elliptic or whether a combination of its highest derivatives is left undetermined in the bulk---is defined for their linearization about a background solution~\cite{Taylor2023}. We write the single-branch equation (for $\sigma=+1$) as $\mathcal F=\cA\,\Delta w+\cB\,(2\partial_z)^2\bar w+\mathcal C=0$, where $\mathcal C$ contains at most first derivatives and
+\begin{equation}
+\cA=\frac{i}{2R},\qquad
+\cB=(2w_{\bar z})^2\,\frac{2R|w|^2-i\big(|2w_{\bar z}|^2-2|w|^4\big)}{2R\,|2w_{\bar z}|^4},
+\label{eq:calAB}
+\end{equation}
+and set $w=w_0+\epsilon v$ about a regular solution $w_0$ ($R_0>0$). To first order $\delta R=(P_0v+Q_0\bar v)/(2R_0)$, with the first-order operators $P_0=(2\bar w_{0,z})\,2\partial_{\bar z}-2|w_0|^2\bar w_0$ and $Q_0=(2w_{0,\bar z})\,2\partial_z-2|w_0|^2w_0$, so $\delta\cA$, $\delta\cB$, and $\delta\mathcal C$ involve at most first derivatives of $v$. The second-order part of the linearized system for $(v,\bar v)$, i.e., of the equation and its conjugate, is therefore
+\begin{equation}
+\widehat L^{(2)}_{w_0}=\begin{pmatrix}\cA_0\Delta&\cB_0(2\partial_z)^2\\ \bar\cB_0(2\partial_{\bar z})^2&\bar\cA_0\Delta\end{pmatrix};
+\label{eq:Lprincipal}
+\end{equation}
+the change of variables from $(\delta s,\delta b)$ to $(v,\bar v)$ has determinant $-2i\neq0$ and does not affect the conclusion. With $\partial_j\mapsto i\xi_j$ and $\zeta=\xi_x+i\xi_y$, i.e., $\Delta\mapsto-|\zeta|^2$, $(2\partial_{\bar z})^2\mapsto-\zeta^2$, and $(2\partial_z)^2\mapsto-\bar\zeta^2$,
+\begin{equation}
+\sigma_2(\xi)=-\begin{pmatrix}\cA_0|\zeta|^2&\cB_0\bar\zeta^2\\ \bar\cB_0\zeta^2&\bar\cA_0|\zeta|^2\end{pmatrix},\quad \det\sigma_2=|\zeta|^4\big(|\cA_0|^2-|\cB_0|^2\big).
+\label{eq:symbol}
+\end{equation}
+Finally, $|\cA_0|^2=1/(4R_0^2)$, while Eq.~\eqref{eq:calAB} and $R_0^2=|2w_{0,\bar z}|^2-|w_0|^4$ give
+\begin{equation}
+|\cB_0|^2=\frac{4R_0^2|w_0|^4+\big(|2w_{0,\bar z}|^2-2|w_0|^4\big)^2}{4R_0^2\,|2w_{0,\bar z}|^4}=\frac{1}{4R_0^2}.
+\label{eq:Bmod}
+\end{equation}
+Hence $\det\sigma_2=0$ for every $\xi\neq0$: every direction is characteristic, the system is not elliptic, and its highest derivatives are linearly dependent, exactly as in the toy model.
+
+\runin{Constraint propagation}The analog of the toy commutator is $[D_\parallel,D_\perp]\varphi=-(D_\parallel\theta)D_\parallel\varphi-(D_\perp\theta)D_\perp\varphi$, with $D_\parallel=\nh\cdot\nabla$ and $D_\perp=\nperp\cdot\nabla$ playing the roles of $D_t$ and $D_x$; applied to $\varphi=\theta$, with $D_\perp\theta=s$ and $D_\parallel\theta=b$, it reproduces Eq.~\eqref{eq:NE}. For the reconstructed director $n_\sigma$ one has instead $D_\perp\theta=s+F_1$ and $D_\parallel\theta=b+F_2$, and since $n_\sigma$ satisfies Eq.~\eqref{eq:compat} by construction, the same commutator yields the exact identity
+\begin{equation}
+D_\parallel F_1-D_\perp F_2+2sF_1+2bF_2+F_1^2+F_2^2=0 .
+\label{eq:bianchi}
+\end{equation}
+If $F_1\equiv0$ in the bulk, $F_2$ obeys the Riccati equation $D_\perp F_2=(2b+F_2)F_2$ along the integral curves of $\nperp$, so it vanishes identically once it vanishes on a curve transverse to them, provided these curves sweep the domain without meeting $\bar w_z=0$; symmetrically, $F_2\equiv0$ gives $D_\parallel F_1=-(2s+F_1)F_1$ along $\nh$. One real equation in the bulk plus data for the other on a curve therefore suffice~\cite{Seiler2010}, with information carried along the integral curves of $\nh$ and $\nperp$, much as in the hyperbolic formulation of the inverse problem~\cite{Griniasty2019}. The argument is local; a rigorous treatment remains to be developed.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_energy.pdf}
+\caption{Energetics of partners. (a)~The radial pair $f=2/\bar z$ on the annulus $\sqrt2<r<\sqrt5$. (b)~$E[\theta_k+\epsilon\eta]$, $\eta=(r^2-2)(5-r^2)$, for $\lambda=0$ and $\partial_z\mathcal G\neq0$: $n_1$ (blue) is a strict local minimum at $E=\pi$; $n_2$ (red, dashed) has the same energy but slope $18\pi$. (c)~The pair $f=e^{\bar z}$ on the square $|x|\le\frac12$, $0\le y\le1$, for $\lambda=\frac12$, $\mathcal G=h(\bar z)$, and $\eta=\cos\pi x\sin\pi y$: both partners are minima.}
+\label{fig:energy}
+\end{figure}
+
+\runin{Energetics of partners}Compatible directors compete through the Frank energy. For a planar director the twist and saddle-splay terms vanish, and with a spontaneous splay $s_0$ and bend $b_0$ that may vary in space,
+\begin{align}
+E&=\int_D\!\big[K_s(s-s_0)^2+K_b(b-b_0)^2\big]\,dA\nonumber\\
+&=A_{\rm el}\!\int_D\!\big[|w-w_{\rm ref}|^2+\lambda\Re(w-w_{\rm ref})^2\big]\,dA ,
+\label{eq:energy}
+\end{align}
+with $w_{\rm ref}=s_0+ib_0$, $A_{\rm el}=(K_s+K_b)/2$, and the anisotropy $\lambda=(K_s-K_b)/(K_s+K_b)$. Both moduli must be nonnegative, $|\lambda|\le1$, for $E$ to be bounded below. Since $E$ depends on $n$ only through $w$, partners have equal energies for all moduli and reference fields, but their stationarity differs. A rotation $n\to ne^{i\delta\theta}$ changes $w$ by $2\partial_z[n(i\delta\theta-\delta\theta^2/2)]$ to second order, and one integration by parts gives, for $\delta\theta$ vanishing on $\partial D$,
+\begin{gather}
+\delta E=4A_{\rm el}\!\int_D\!\Im(n\,\partial_z\mathcal G)\,\delta\theta\,dA,\nonumber\\
+\tfrac12\delta^2E=\int_D\!\big[K_s(\delta s)^2+K_b(\delta b)^2+2A_{\rm el}\Re(n\,\partial_z\mathcal G)\,\delta\theta^2\big]dA,
+\label{eq:variations}
+\end{gather}
+where $\delta s+i\,\delta b=2\partial_z(in\,\delta\theta)$ and
+\begin{equation}
+\mathcal G\equiv(\bar w-\bar w_{\rm ref})+\lambda(w-w_{\rm ref})=(1+\lambda)(s-s_0)-i(1-\lambda)(b-b_0)
+\label{eq:stress}
+\end{equation}
+is a complex elastic stress. Equilibrium thus requires
+\begin{equation}
+\Im(n\,\partial_z\mathcal G)=0\ \ \text{in }D,\qquad \Im(N\bar n\bar{\mathcal G})=0\ \ \text{on }\partial D,
+\label{eq:EL}
+\end{equation}
+with $N$ the outward normal; the second is the natural condition on a free boundary. Because $\int_D|\delta s+i\,\delta b|^2dA=\int_D(|\nabla\delta\theta|^2+|w|^2\delta\theta^2)\,dA$, an equilibrium with $K_s,K_b>0$ and $\Re(n\,\partial_z\mathcal G)\ge0$ has a coercive second variation, $\frac12\delta^2E\ge\min(K_s,K_b)\int_D|\nabla\delta\theta|^2dA$, and is a strict local minimum. For isotropic moduli and a constant reference curvature, Eq.~\eqref{eq:nbarW} gives $\Im(n\,\partial_z\mathcal G)=-\Delta\theta/2$, so the bulk equation reduces to $\Delta\theta=0$: a partner pair, which has $R=|\Delta\theta|>0$, is then never stationary.
+
+\runin{At most one stationary partner}Partners share $w$ and hence $\mathcal G$. Where $\partial_z\mathcal G\neq0$, the bulk equation~\eqref{eq:EL} then admits only $n=\pm\partial_{\bar z}\bar{\mathcal G}/|\partial_z\mathcal G|$, the endpoints of a diameter of the unit circle. The partners, by contrast, are the endpoints of the chord $f$ (Fig.~\ref{fig:pair}), which never passes through the origin because $|f|<2$. A chord and a diameter share at most one endpoint, so wherever $\partial_z\mathcal G\neq0$ at most one partner is stationary. If $n_1$ is stationary and $\partial_z\mathcal G\neq0$ on an open set, then $n_2$ violates Eq.~\eqref{eq:EL} there, and a variation supported in that set lowers $E[n_2]$ below $E[n_1]$: when both partners are admissible, the stationary one is at best a local minimum, never a global one. For example, $f=2/\bar z$ generates on the annulus $\sqrt2<r<\sqrt5$ the radial pair $n_{1,2}=e^{i\varphi}(\pm1+i\sqrt{r^2-1})/r$, with $s\equiv0$ and $b=(r^2-1)^{-1/2}$ [Fig.~\ref{fig:energy}(a)]. For $\lambda=0$ and the reference curvature for which $\mathcal G=\sqrt{r^2-1}-\frac32-\frac i2(r^2-3)$, one finds $n_1\partial_z\mathcal G=r^2/(2\sqrt{r^2-1})>0$, so $n_1$ is a strict local minimum that also obeys the natural boundary condition, whereas $\Im(n_2\partial_z\mathcal G)\equiv1$. Both partners have $E=\pi$, yet the radial perturbation $\eta=(r^2-2)(5-r^2)$ gives $\delta E[n_2]=4\int_D\eta\,dA=18\pi$, so $E[\theta_2+\epsilon\eta]<\pi$ for small $\epsilon<0$ [Fig.~\ref{fig:energy}(b)]. The smooth pair $f=e^{\bar z}$ on a square behaves alike~\cite{CohenCode}.
+
+\runin{Degenerate ground states}Both partners are therefore stationary only if $\partial_z\mathcal G\equiv0$, i.e., if the stress is anti-holomorphic, $\mathcal G=h(\bar z)$. Then also $\Re(n\,\partial_z\mathcal G)=0$, and by Eq.~\eqref{eq:variations} both partners are strict local minima for $|\lambda|<1$. Any such $h$ is realized by the reference curvature $w_{\rm ref}=w-(\bar h-\lambda h)/(1-\lambda^2)$, which gives $E[n_1]=E[n_2]=A_{\rm el}\int_D(|h|^2-\lambda\Re h^2)\,dA/(1-\lambda^2)$ [Fig.~\ref{fig:energy}(c)]. For $h\equiv0$, i.e., $w_{\rm ref}=w$, both partners are global minimizers with $E=0$ and also satisfy the natural boundary condition. The same holds for $\lambda=1$ ($K_b=0$, $\mathcal G=2(s-s_0)$) whenever $s=s_0$, as for the annulus pair with $s_0=0$. This twofold degenerate ground state can be lifted only through the boundary: anchoring distinguishes the partners wherever $f\neq0$ on $\partial D$.
+
+\runin{Discussion}The complex formulation turns the planar compatibility problem into an algebraic recovery with two branches, labeled by $\operatorname{sgn}\Delta\theta$, supplemented by the branch-independent equation~\eqref{eq:A2B2} for $w$ alone. The sign ambiguity of the reconstruction~\cite{NivEfrati2018,PollardAlexander2021} thereby acquires a precise meaning: generically one branch is physical, but on partner fields, generated by an anti-holomorphic chord with $0<|f|<2$, both are, and the two directors are mirror images about the axis of $\Delta n$. This yields the complete count of Fig.~\ref{fig:flow}. Energetically, partners are degenerate, yet both are stationary only under an anti-holomorphic elastic stress. Natural next steps include a rigorous treatment of the characteristics of $D_\perp$ and $D_\parallel$ across the degenerate loci $R=0$ and $\bar w_z=0$, e.g., within formal prolongation--projection frameworks~\cite{Seiler2010,Taylor2023}; the extension to curved surfaces ($K\neq0$), where the Gaussian curvature enters the compatibility condition~\cite{NivEfrati2018,PollardAlexander2021}; and the role of partner degeneracies in the existence, uniqueness, and stability of minimizers in frustrated liquid crystals~\cite{NivEfrati2018,MeiriEfrati2021}.
+
+
+{\footnotesize\raggedright
+\begin{thebibliography}{12}
+\setlength{\itemsep}{0pt}
+\bibitem{Kamien2002} R.~D. Kamien, The geometry of soft materials: a primer, Rev.\ Mod.\ Phys.\ \textbf{74}, 953 (2002).
+\bibitem{NivEfrati2018} I.~Niv and E.~Efrati, Geometric frustration and compatibility conditions for two-dimensional director fields, Soft Matter \textbf{14}, 424 (2018).
+\bibitem{PollardAlexander2021} J.~Pollard and G.~P. Alexander, Intrinsic geometry and director reconstruction for three-dimensional liquid crystals, New J.\ Phys.\ \textbf{23}, 063006 (2021), Sec.~1.
+\bibitem{MeiriEfrati2021} S.~Meiri and E.~Efrati, Cumulative geometric frustration in physical assemblies, Phys.\ Rev.\ E \textbf{104}, 054601 (2021).
+\bibitem{Griniasty2019} I.~Griniasty, H.~Aharoni, and E.~Efrati, Curved geometries from planar director fields: Solving the two-dimensional inverse problem, Phys.\ Rev.\ Lett.\ \textbf{123}, 127801 (2019).
+\bibitem{Virga2019} E.~G. Virga, Uniform distortions and generalized elasticity of liquid crystals, Phys.\ Rev.\ E \textbf{100}, 052701 (2019).
+\bibitem{daSilva2023} L.~C.~B. da~Silva, T.~Bar, and E.~Efrati, Compatible director fields in $\mathbb R^3$, J.\ Elast.\ (2023), doi:10.1007/s10659-023-09988-7.
+\bibitem{Alama2014} S.~Alama, L.~Bronsard, and B.~Galv\~ao-Sousa, Weak anchoring for a two-dimensional liquid crystal, arXiv:1405.3024 (2014).
+\bibitem{CohenCode} Y.~Cohen, \textsc{Mathematica} notebooks for branch recovery, partner directors, spurious-branch tests, the expanded compatibility equation, and the energetic examples, \url{https://github.com/yarden12398/Planar-Director-Compatibility} (2026).
+\bibitem{Taylor2023} M.~E. Taylor, \emph{Partial Differential Equations III: Nonlinear Equations}, 3rd ed.\ (Springer, Cham, 2023), Chap.~14.
+\bibitem{Seiler2010} W.~M. Seiler, \emph{Involution: The Formal Theory of Differential Equations and its Applications in Computer Algebra} (Springer, Berlin, 2010), Chap.~10.
+\end{thebibliography}
+}
+
+\end{document}
